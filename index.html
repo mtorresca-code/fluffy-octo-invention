@@ -19,7 +19,7 @@ button{right:14px;bottom:14px;background:none;border:1px solid #864;color:#fbd;b
 </style>
 </head>
 <body>
-<div id="hud">frases<b id="n">0</b>idiomas<b id="l">0</b></div>
+<div id="hud"><b id="n">0</b>veces te amo</div>
 <div id="ver"><strong></strong><br><small></small></div>
 <div id="cita">Te amo 3 millones, preciosa.<br>No tenemos caminos separados porque tú eres mi camino<br>y siempre vas a ser mi camino. ♥</div>
 <button id="pausa">❚❚ Detener flor</button>
@@ -28,8 +28,8 @@ button{right:14px;bottom:14px;background:none;border:1px solid #864;color:#fbd;b
 <button id="rep">↻ Repetir</button>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+const frases = ['Te amo'];
 const pares = [["Inglés", "I love you"], ["Español", "Te amo"], ["Francés", "Je t’aime"], ["Alemán", "Ich liebe dich"], ["Italiano", "Ti amo"], ["Portugués", "Eu te amo"], ["Catalán", "T’estimo"], ["Euskera", "Maite zaitut"], ["Gallego", "Quérote"], ["Neerlandés", "Ik hou van jou"], ["Danés", "Jeg elsker dig"], ["Noruego", "Jeg elsker deg"], ["Sueco", "Jag älskar dig"], ["Islandés", "Ég elska þig"], ["Feroés", "Eg elski teg"], ["Finés", "Minä rakastan sinua"], ["Estonio", "Ma armastan sind"], ["Letón", "Es tevi mīlu"], ["Lituano", "Aš tave myliu"], ["Polaco", "Kocham cię"], ["Checo", "Miluji tě"], ["Eslovaco", "Ľúbim ťa"], ["Húngaro", "Szeretlek"], ["Rumano", "Te iubesc"], ["Croata", "Volim te"], ["Esloveno", "Ljubim te"], ["Serbio", "Волим те"], ["Búlgaro", "Обичам те"], ["Macedonio", "Те сакам"], ["Ruso", "Я тебя люблю"], ["Ucraniano", "Я тебе кохаю"], ["Bielorruso", "Я цябе кахаю"], ["Griego", "Σ’ αγαπώ"], ["Albanés", "Të dua"], ["Turco", "Seni seviyorum"], ["Azerí", "Səni sevirəm"], ["Uzbeko", "Men seni sevaman"], ["Turcomano", "Men seni söýýärin"], ["Kazajo", "Мен сені жақсы көремін"], ["Kirguís", "Мен сени сүйөм"], ["Tártaro", "Мин сине яратам"], ["Mongol", "Би чамд хайртай"], ["Armenio", "Ես սիրում եմ քեզ"], ["Georgiano", "მე შენ მიყვარხარ"], ["Hebreo", "אני אוהב אותך"], ["Yidis", "איך האָב דיך ליב"], ["Árabe", "أحبك"], ["Persa", "دوستت دارم"], ["Urdu", "میں تم سے پیار کرتا ہوں"], ["Pastún", "زه تا سره مینه لرم"], ["Kurdo", "Ez ji te hez dikim"], ["Hindi", "मैं तुमसे प्यार करता हूँ"], ["Maratí", "माझं तुझ्यावर प्रेम आहे"], ["Nepalí", "म तिमीलाई माया गर्छु"], ["Bengalí", "আমি তোমাকে ভালোবাসি"], ["Panyabí", "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ"], ["Guyaratí", "હું તને પ્રેમ કરું છું"], ["Tamil", "நான் உன்னை காதலிக்கிறேன்"], ["Telugu", "నేను నిన్ను ప్రేమిస్తున్నాను"], ["Canarés", "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ"], ["Malayalam", "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു"], ["Cingalés", "මම ඔයාට ආදරෙයි"], ["Tailandés", "ฉันรักคุณ"], ["Lao", "ຂ້ອຍຮັກເຈົ້າ"], ["Jemer", "ខ្ញុំស្រលាញ់អ្នក"], ["Birmano", "မင်းကိုချစ်တယ်"], ["Vietnamita", "Anh yêu em"], ["Indonesio", "Aku cinta kamu"], ["Malayo", "Saya cintakan awak"], ["Tagalo", "Mahal kita"], ["Cebuano", "Gihigugma tika"], ["Javanés", "Aku tresna karo kowe"], ["Sundanés", "Abdi bogoh ka anjeun"], ["Mandarín", "我爱你"], ["Cantonés", "我愛你"], ["Japonés", "愛してる"], ["Coreano", "사랑해"], ["Suajili", "Nakupenda"], ["Zulú", "Ngiyakuthanda"], ["Xhosa", "Ndiyakuthanda"], ["Yoruba", "Mo nífẹ̀ẹ́ rẹ"], ["Hausa", "Ina son ki"], ["Igbo", "Ahụrụ m gị n’anya"], ["Amhárico", "እወድሃለሁ"], ["Somalí", "Waan ku jeclahay"], ["Afrikáans", "Ek is lief vir jou"], ["Shona", "Ndinokuda"], ["Setsuana", "Ke a go rata"], ["Sesoto", "Ke a u rata"], ["Lingala", "Nalingi yo"], ["Kinyarwanda", "Ndagukunda"], ["Malgache", "Tiako ianao"], ["Chichewa", "Ndimakukonda"], ["Esperanto", "Mi amas vin"], ["Latín", "Ego te amo"], ["Galés", "Rwy’n dy garu di"], ["Irlandés", "Is breá liom thú"], ["Gaélico escocés", "Tha gaol agam ort"], ["Bretón", "Da garout a ran"], ["Maltés", "Inħobbok"], ["Luxemburgués", "Ech hunn dech gär"], ["Frisón", "Ik hâld fan dy"], ["Corso", "Ti tengu caru"], ["Hawaiano", "Aloha au iā ‘oe"], ["Samoano", "Ou te alofa ia te oe"], ["Tongano", "‘Oku ou ‘ofa atu"], ["Maorí", "Kei te aroha au i a koe"], ["Fiyiano", "Au domoni iko"], ["Criollo haitiano", "Mwen renmen ou"], ["Guaraní", "Rohayhu"], ["Quechua", "Kuyayki"], ["Aimara", "Munsmawa"], ["Náhuatl", "Ni mits tlasojtla"]];
-const frases = pares.map(p=>p[1]);
 
 const renderer = new THREE.WebGLRenderer({antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -68,14 +68,13 @@ function hoja(n,f,h,color,d0,a){
       vert(base,p,p,cero,0,0,fondo,d0+u*2,a);
     }
   }
-  const veces=Math.min(innerWidth,innerHeight)<700?1.25:1.8;
-  for(let k=0;k<n*veces;k++){
+  for(let k=0;k<n;k++){
     const u=R(0,.98), v=R(-.92,.92), p=f(u,v);
     const T=f(u,v+.01).sub(p).normalize(), N=f(u+.01,v).sub(p);
     const B=N.addScaledVector(T,-N.dot(T)).normalize();
     let fuera=T.clone().cross(B).normalize(); if(fuera.x*p.x+fuera.z*p.z<0) fuera.negate();
     const capa=Math.random(); p.addScaledVector(fuera,.008+capa*.07);
-    const s=slots[total%slots.length], hh=h*R(.8,1.25);
+    const s=slots[total%slots.length], hh=h*R(.8,1.25)*.65;
     const ancho=Math.min(hh*s.asp,1.1), alto=ancho/s.asp;
     T.multiplyScalar(ancho/2); B.multiplyScalar(alto/2);
     const st=V(R(-7,7),R(-4,8),R(-5,5)), c=color.clone().lerp(hondo(color),Math.pow(1-u,1.6)*.7)
@@ -96,36 +95,36 @@ function hoja(n,f,h,color,d0,a){
 // Lirio: 6 pétalos largos en punta que se curvan hacia afuera
 for(let i=0;i<6;i++){
   const fuera=i<3, a=(fuera?i*2:i*2-5)*Math.PI/3;
-  hoja(7500,(u,v)=>{
+  hoja(11500,(u,v)=>{
     const s=v*(fuera?.55:.75)*Math.pow(Math.sin(Math.PI*(.04+.955*u)),.8);
     const r=.1+2.7*Math.pow(u,1.5);
     const y=3*Math.sin(u*2.15)*(fuera?.94:1)+.3*Math.abs(s)+Math.sin(u*22)*.04*Math.pow(Math.abs(v),3);
     return V(r*Math.cos(a)-s*Math.sin(a), y, r*Math.sin(a)+s*Math.cos(a));
-  },.072,new THREE.Color(fuera?'#ff5c93':'#ff9ec2'),2.5+(fuera?.8:0),a);
+  },.12,new THREE.Color(fuera?'#ff5c93':'#ff9ec2'),2.5+(fuera?.8:0),a);
 }
 // Estambres amarillos y pistilo
 for(let i=0;i<7;i++){
   const a=i*Math.PI/3+.5, k=i<6?1:0;
   const eje_=u=>V(Math.cos(a)*1.1*u*u*k, .2+u*(k?3.3:3.8), Math.sin(a)*1.1*u*u*k);
-  hoja(420,(u,v)=>eje_(u).add(V(.045*Math.cos(v*3.14),0,.045*Math.sin(v*3.14))),.055,new THREE.Color('#fff23a'),4,99);
-  hoja(650,(u,v)=>{
+  hoja(600,(u,v)=>eje_(u).add(V(.045*Math.cos(v*3.14),0,.045*Math.sin(v*3.14))),.08,new THREE.Color('#fff23a'),4,99);
+  hoja(1000,(u,v)=>{
     const g=Math.sin(Math.PI*(.05+.9*u))*.17;
     return eje_(1).add(V((u-.5)*.55*Math.sin(a)+g*Math.cos(v*3.14), g*Math.sin(v*3.14), -(u-.5)*.55*Math.cos(a)));
-  },.07,new THREE.Color(k?'#ffc400':'#ffee22'),4.5,99);
+  },.1,new THREE.Color(k?'#ffc400':'#ffee22'),4.5,99);
 }
 // Cáliz: une el tallo con los pétalos
-hoja(2500,(u,v)=>{
+hoja(2800,(u,v)=>{
   const r=.09+.3*u*u, f=v*3.1416;
   return V(r*Math.cos(f), -.8+u*1.45, r*Math.sin(f));
-},.07,new THREE.Color('#62d69c'),2,99);
+},.12,new THREE.Color('#62d69c'),2,99);
 // Tallo y hojas largas
 const verde=new THREE.Color('#62d69c'), NO=99;
-hoja(4000,(u,v)=>V(.11*Math.cos(v*3.1416), -5+u*5.3, .09*Math.sin(v*3.1416)),.07,verde,0,NO);
+hoja(6000,(u,v)=>V(.11*Math.cos(v*3.1416), -5+u*5.3, .09*Math.sin(v*3.1416)),.12,verde,0,NO);
 for(const a of [.3,3.4]){
-  hoja(2700,(u,v)=>{
+  hoja(5500,(u,v)=>{
     const r=1.6*u*u+.05, s=v*.45*Math.sin(Math.PI*Math.min(u,.99));
     return V(r*Math.cos(a)-s*Math.sin(a), -5+u*(a<1?3.6:2.9)+s*s*.4, r*Math.sin(a)+s*Math.cos(a));
-  },.085,verde,1,NO);
+  },.14,verde,1,NO);
 }
 
 const uni={t:{value:0},abre:{value:0},map:{value:new THREE.CanvasTexture(atlas)}};
@@ -178,9 +177,9 @@ scene.add(polvo);
 const K=[[0,0,15,2,-.5],[7,.8,12,3,-.3],[11,1.6,6,7.5,1.6],[15,2.6,4.5,2.2,1.5],[19,3.8,8,6,.8],[23,5,11,4,0],[27,6.283,13,3,-.8]];
 let t0=performance.now(), libre=false, th=0, ph=1.4, dist=11, quieta=false, abreFijo=0;
 const mira=V(0,0,0), dedos=new Map();
+const ver=document.getElementById('ver');
 const el=renderer.domElement;
 const bq=document.getElementById('pausa');
-const ver=document.getElementById('ver');
 document.getElementById('rep').onclick=()=>{t0=performance.now();libre=false;quieta=false;bq.textContent='❚❚ Detener flor'};
 bq.onclick=()=>{quieta=!quieta;abreFijo=uni.abre.value;bq.textContent=quieta?'▶ Mover flor':'❚❚ Detener flor'};
 function tomar(){ // el control pasa a la persona desde la vista actual
@@ -212,11 +211,13 @@ el.onpointermove=e=>{
   dedos.set(e.pointerId,[e.clientX,e.clientY]);
 };
 el.addEventListener('wheel',e=>{e.preventDefault();tomar();zoom(Math.exp(e.deltaY*.001))},{passive:false});
-document.getElementById('l').textContent=pares.length;
 (function anima(){
   requestAnimationFrame(anima);
   const t=(performance.now()-t0)/1000;
   uni.t.value=t;
+  // los idiomas pasan uno por uno
+  const p=pares[Math.floor(t/1.3)%pares.length];
+  if(ver.dataset.i!==p[0]){ver.dataset.i=p[0];ver.firstChild.textContent=p[1];ver.lastChild.textContent=p[0];}
   polvo.rotation.y=t*.03; polvo.position.y=Math.sin(t*.3)*.3;
   aura.material.opacity=Math.min(1,t/7)*(.22+.1*uni.abre.value);
   // ciclo de 8 s: abre y cierra
@@ -235,8 +236,6 @@ document.getElementById('l').textContent=pares.length;
   }
   cam.lookAt(mira);
   document.getElementById('n').textContent=Math.floor(total*Math.min(1,t/6)).toLocaleString('en-US');
-  const p=pares[Math.floor(t/1.3)%pares.length];
-  if(ver.dataset.i!==p[0]){ver.dataset.i=p[0];ver.firstChild.textContent=p[1];ver.lastChild.textContent=p[0];}
   document.getElementById('cita').style.opacity=t>25?1:0;
   renderer.render(scene,cam);
 })();
