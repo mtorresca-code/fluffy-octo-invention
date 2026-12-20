@@ -1,3 +1,6 @@
+
+Index
+ · HTML
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -10,17 +13,23 @@ canvas{display:block;touch-action:none}
 div,button{position:fixed}
 #hud{top:18px;left:18px;font-size:12px;color:#b98;pointer-events:none}
 #hud b{display:block;font-size:30px;color:#fff;margin-bottom:8px}
-#cita{top:110px;left:6%;width:88%;color:#ffe3ee;text-shadow:0 0 12px #ff4f94,0 0 4px #000;text-align:center;font:italic 20px Georgia,serif;opacity:0;transition:opacity 2s;pointer-events:none}
+#cita{top:64px;left:6%;width:88%;color:#ffe3ee;text-shadow:0 0 12px #ff4f94,0 0 4px #000;text-align:center;font:italic 17px/1.4 Georgia,serif;opacity:0;transition:opacity 2s;pointer-events:none}
 button{right:14px;bottom:14px;background:none;border:1px solid #864;color:#fbd;border-radius:20px;padding:8px 14px}
 #ver{bottom:64px;width:100%;text-align:center;font:26px Georgia,serif;color:#ffd3e2;pointer-events:none}
 #ver small{font:12px system-ui;color:#8fd8b4}
 #pausa{left:14px;right:auto}
 #son{top:14px;bottom:auto}
+#frase{bottom:150px;left:50%;z-index:5;width:min(80%,360px);box-sizing:border-box;padding:18px 22px;transform:translateX(-50%) scale(.9);background:rgba(30,8,24,.85);border:1px solid #ff8fb8;border-radius:18px;text-align:center;font:italic 20px/1.4 Georgia,serif;color:#ffe3ee;box-shadow:0 0 30px #ff4f9455;opacity:0;pointer-events:none;transition:opacity .5s,transform .5s}
+#frase.on{opacity:1;transform:translateX(-50%) scale(1)}
+body.fon #cita{opacity:0!important}
+#pista{top:14px;width:100%;left:0;text-align:center;font-size:13px;color:#ffc4dc;pointer-events:none;transition:opacity 1s}
 </style>
 </head>
 <body>
 <div id="hud"><b id="n">0</b>veces te amo</div>
 <div id="ver"><strong></strong><br><small></small></div>
+<div id="frase"></div>
+<div id="pista">✿ Toca las flores: cada una guarda una frase ✿</div>
 <div id="cita">Te amo 3 millones, preciosa.<br>No tenemos caminos separados porque tú eres mi camino<br>y siempre vas a ser mi camino. ♥</div>
 <button id="pausa">❚❚ Detener flor</button>
 <audio id="mus" src="cancion.mp3.mp3" loop preload="auto"></audio>
@@ -30,7 +39,7 @@ button{right:14px;bottom:14px;background:none;border:1px solid #864;color:#fbd;b
 <script>
 const frases = ['Te amo'];
 const pares = [["Inglés", "I love you"], ["Español", "Te amo"], ["Francés", "Je t’aime"], ["Alemán", "Ich liebe dich"], ["Italiano", "Ti amo"], ["Portugués", "Eu te amo"], ["Catalán", "T’estimo"], ["Euskera", "Maite zaitut"], ["Gallego", "Quérote"], ["Neerlandés", "Ik hou van jou"], ["Danés", "Jeg elsker dig"], ["Noruego", "Jeg elsker deg"], ["Sueco", "Jag älskar dig"], ["Islandés", "Ég elska þig"], ["Feroés", "Eg elski teg"], ["Finés", "Minä rakastan sinua"], ["Estonio", "Ma armastan sind"], ["Letón", "Es tevi mīlu"], ["Lituano", "Aš tave myliu"], ["Polaco", "Kocham cię"], ["Checo", "Miluji tě"], ["Eslovaco", "Ľúbim ťa"], ["Húngaro", "Szeretlek"], ["Rumano", "Te iubesc"], ["Croata", "Volim te"], ["Esloveno", "Ljubim te"], ["Serbio", "Волим те"], ["Búlgaro", "Обичам те"], ["Macedonio", "Те сакам"], ["Ruso", "Я тебя люблю"], ["Ucraniano", "Я тебе кохаю"], ["Bielorruso", "Я цябе кахаю"], ["Griego", "Σ’ αγαπώ"], ["Albanés", "Të dua"], ["Turco", "Seni seviyorum"], ["Azerí", "Səni sevirəm"], ["Uzbeko", "Men seni sevaman"], ["Turcomano", "Men seni söýýärin"], ["Kazajo", "Мен сені жақсы көремін"], ["Kirguís", "Мен сени сүйөм"], ["Tártaro", "Мин сине яратам"], ["Mongol", "Би чамд хайртай"], ["Armenio", "Ես սիրում եմ քեզ"], ["Georgiano", "მე შენ მიყვარხარ"], ["Hebreo", "אני אוהב אותך"], ["Yidis", "איך האָב דיך ליב"], ["Árabe", "أحبك"], ["Persa", "دوستت دارم"], ["Urdu", "میں تم سے پیار کرتا ہوں"], ["Pastún", "زه تا سره مینه لرم"], ["Kurdo", "Ez ji te hez dikim"], ["Hindi", "मैं तुमसे प्यार करता हूँ"], ["Maratí", "माझं तुझ्यावर प्रेम आहे"], ["Nepalí", "म तिमीलाई माया गर्छु"], ["Bengalí", "আমি তোমাকে ভালোবাসি"], ["Panyabí", "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ"], ["Guyaratí", "હું તને પ્રેમ કરું છું"], ["Tamil", "நான் உன்னை காதலிக்கிறேன்"], ["Telugu", "నేను నిన్ను ప్రేమిస్తున్నాను"], ["Canarés", "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ"], ["Malayalam", "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു"], ["Cingalés", "මම ඔයාට ආදරෙයි"], ["Tailandés", "ฉันรักคุณ"], ["Lao", "ຂ້ອຍຮັກເຈົ້າ"], ["Jemer", "ខ្ញុំស្រលាញ់អ្នក"], ["Birmano", "မင်းကိုချစ်တယ်"], ["Vietnamita", "Anh yêu em"], ["Indonesio", "Aku cinta kamu"], ["Malayo", "Saya cintakan awak"], ["Tagalo", "Mahal kita"], ["Cebuano", "Gihigugma tika"], ["Javanés", "Aku tresna karo kowe"], ["Sundanés", "Abdi bogoh ka anjeun"], ["Mandarín", "我爱你"], ["Cantonés", "我愛你"], ["Japonés", "愛してる"], ["Coreano", "사랑해"], ["Suajili", "Nakupenda"], ["Zulú", "Ngiyakuthanda"], ["Xhosa", "Ndiyakuthanda"], ["Yoruba", "Mo nífẹ̀ẹ́ rẹ"], ["Hausa", "Ina son ki"], ["Igbo", "Ahụrụ m gị n’anya"], ["Amhárico", "እወድሃለሁ"], ["Somalí", "Waan ku jeclahay"], ["Afrikáans", "Ek is lief vir jou"], ["Shona", "Ndinokuda"], ["Setsuana", "Ke a go rata"], ["Sesoto", "Ke a u rata"], ["Lingala", "Nalingi yo"], ["Kinyarwanda", "Ndagukunda"], ["Malgache", "Tiako ianao"], ["Chichewa", "Ndimakukonda"], ["Esperanto", "Mi amas vin"], ["Latín", "Ego te amo"], ["Galés", "Rwy’n dy garu di"], ["Irlandés", "Is breá liom thú"], ["Gaélico escocés", "Tha gaol agam ort"], ["Bretón", "Da garout a ran"], ["Maltés", "Inħobbok"], ["Luxemburgués", "Ech hunn dech gär"], ["Frisón", "Ik hâld fan dy"], ["Corso", "Ti tengu caru"], ["Hawaiano", "Aloha au iā ‘oe"], ["Samoano", "Ou te alofa ia te oe"], ["Tongano", "‘Oku ou ‘ofa atu"], ["Maorí", "Kei te aroha au i a koe"], ["Fiyiano", "Au domoni iko"], ["Criollo haitiano", "Mwen renmen ou"], ["Guaraní", "Rohayhu"], ["Quechua", "Kuyayki"], ["Aimara", "Munsmawa"], ["Náhuatl", "Ni mits tlasojtla"]];
-
+ 
 const renderer = new THREE.WebGLRenderer({antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 document.body.appendChild(renderer.domElement);
@@ -38,7 +47,7 @@ const scene = new THREE.Scene();
 const cam = new THREE.PerspectiveCamera(45,1,.05,200);
 function resize(){renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
 addEventListener('resize',resize); resize();
-
+ 
 // Atlas: cada frase se dibuja una vez y se reutiliza
 const atlas=document.createElement('canvas'); atlas.width=atlas.height=2048;
 const g=atlas.getContext('2d'); g.font='44px Georgia, serif'; g.fillStyle='#fff'; g.textBaseline='middle';
@@ -47,7 +56,7 @@ const slots=frases.map((t,i)=>{
   g.fillText(t,x+4,y+32,504);
   return {u0:x/2048,u1:(x+w)/2048,v0:1-(y+64)/2048,v1:1-y/2048,asp:w/64};
 });
-
+ 
 const V=(x,y,z)=>new THREE.Vector3(x,y,z), R=(a,b)=>a+Math.random()*(b-a);
 const nuevo=()=>({position:[],start:[],off:[],uv:[],color:[],delay:[],petalo:[]});
 const txt=nuevo(), base=nuevo();
@@ -126,7 +135,7 @@ for(const a of [.3,3.4]){
     return V(r*Math.cos(a)-s*Math.sin(a), -5+u*(a<1?3.6:2.9)+s*s*.4, r*Math.sin(a)+s*Math.cos(a));
   },.14,verde,1,NO);
 }
-
+ 
 const uni={t:{value:0},abre:{value:0},map:{value:new THREE.CanvasTexture(atlas)}};
 uni.map.value.anisotropy=renderer.capabilities.getMaxAnisotropy();
 const vs=`attribute vec3 start,off,color;attribute float delay,petalo;uniform float t,abre;
@@ -154,7 +163,7 @@ function malla(g,fs,extra){
 }
 malla(txt,`uniform sampler2D map;varying vec2 vUv;varying vec3 vC;
 void main(){float a=texture2D(map,vUv).a;if(a<.15)discard;gl_FragColor=vec4(vC,smoothstep(.15,.65,a));}`,{alphaToCoverage:true});
-
+ 
 // Resplandor y polvo de luz
 const h=document.createElement('canvas'); h.width=h.height=128;
 const hx=h.getContext('2d'), rg=hx.createRadialGradient(64,64,0,64,64,64);
@@ -172,7 +181,7 @@ const pos=[]; for(let i=0;i<450;i++) pos.push(R(-9,9),R(-6,8),R(-9,9));
 const pg=new THREE.BufferGeometry(); pg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
 const polvo=new THREE.Points(pg,new THREE.PointsMaterial({map:new THREE.CanvasTexture(cz),color:0xff6fa5,size:.3,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
 scene.add(polvo);
-
+ 
 // Cámara: [segundo, ángulo, distancia, altura cámara, altura mirada]
 const K=[[0,0,15,2,-.5],[7,.8,12,3,-.3],[11,1.6,6,7.5,1.6],[15,2.6,4.5,2.2,1.5],[19,3.8,8,6,.8],[23,5,11,4,0],[27,6.283,13,3,-.8]];
 let t0=performance.now(), libre=false, th=0, ph=1.4, dist=11, quieta=false, abreFijo=0;
@@ -180,7 +189,7 @@ const mira=V(0,0,0), dedos=new Map();
 const ver=document.getElementById('ver');
 const el=renderer.domElement;
 const bq=document.getElementById('pausa');
-document.getElementById('rep').onclick=()=>{t0=performance.now();libre=false;quieta=false;bq.textContent='❚❚ Detener flor'};
+document.getElementById('rep').onclick=()=>{sembrar();t0=performance.now();libre=false;quieta=false;bq.textContent='❚❚ Detener flor'};
 bq.onclick=()=>{quieta=!quieta;abreFijo=uni.abre.value;bq.textContent=quieta?'▶ Mover flor':'❚❚ Detener flor'};
 function tomar(){ // el control pasa a la persona desde la vista actual
   if(libre) return; libre=true;
@@ -211,10 +220,116 @@ el.onpointermove=e=>{
   dedos.set(e.pointerId,[e.clientX,e.clientY]);
 };
 el.addEventListener('wheel',e=>{e.preventDefault();tomar();zoom(Math.exp(e.deltaY*.001))},{passive:false});
+// Flores flotantes que revelan frases al tocarlas
+function dibujar(tipo){
+  const c=document.createElement('canvas'); c.width=c.height=256; const x=c.getContext('2d');
+  x.translate(128,128); x.lineJoin='round'; x.lineCap='round';
+  // halo suave detrás de cada flor
+  const col={gerbera:'255,120,90',rosa:'255,40,90',tulipan:'255,110,170'}[tipo];
+  const hg=x.createRadialGradient(0,0,10,0,0,126); hg.addColorStop(0,`rgba(${col},.35)`); hg.addColorStop(1,`rgba(${col},0)`);
+  x.fillStyle=hg; x.fillRect(-128,-128,256,256);
+  // pétalo con degradado, borde y nervadura
+  const petalo=(ang,largo,ancho,c0,c1,dist=0,nerv=true,sombra=0)=>{
+    x.save(); x.rotate(ang); x.translate(0,-dist);
+    const g=x.createLinearGradient(0,0,0,-largo); g.addColorStop(0,c0); g.addColorStop(1,c1);
+    x.shadowColor='rgba(40,0,15,.55)'; x.shadowBlur=sombra; x.fillStyle=g;
+    x.beginPath(); x.moveTo(0,0);
+    x.bezierCurveTo(-ancho,-largo*.3,-ancho*.95,-largo*.92,0,-largo);
+    x.bezierCurveTo(ancho*.95,-largo*.92,ancho,-largo*.3,0,0); x.fill();
+    x.shadowBlur=0; x.strokeStyle='rgba(60,0,25,.28)'; x.lineWidth=1; x.stroke();
+    if(nerv){x.strokeStyle='rgba(255,255,255,.22)'; x.beginPath(); x.moveTo(0,-largo*.1); x.lineTo(0,-largo*.85); x.stroke();}
+    x.restore();
+  };
+  const disco=(r,c0,c1)=>{const g=x.createRadialGradient(-r*.3,-r*.3,1,0,0,r); g.addColorStop(0,c0); g.addColorStop(1,c1); x.fillStyle=g; x.beginPath(); x.arc(0,0,r,0,7); x.fill();};
+  if(tipo==='gerbera'){
+    for(let i=0;i<26;i++) petalo(i*6.283/26,100,9,'#b8231f','#ff7a4d',6,true,3);
+    for(let i=0;i<26;i++) petalo(i*6.283/26+.12,92,8,'#d8402a','#ffb066',6,true,3);
+    for(let i=0;i<22;i++) petalo(i*6.283/22+.05,66,8,'#e0502a','#ffd27a',4,true,2);
+    for(let i=0;i<16;i++) petalo(i*6.283/16,36,6,'#7a3a12','#e8a23a',0,false,0);
+    disco(24,'#6b3a14','#2a1206');
+    for(let k=0;k<90;k++){const r=2.2*Math.sqrt(k)*1.12, a=k*2.399; x.fillStyle=k%3?'#e8b04a':'#a86a20'; x.beginPath(); x.arc(Math.cos(a)*r,Math.sin(a)*r,1.5,0,7); x.fill();}
+  }else if(tipo==='rosa'){
+    for(let i=0;i<6;i++) petalo(i*1.047,98,64,'#6a0820','#d4153f',2,false,8);
+    for(let i=0;i<6;i++) petalo(i*1.047+.52,82,56,'#7d0a26','#e8224f',2,false,6);
+    for(let i=0;i<5;i++) petalo(i*1.257+.3,64,46,'#8f0d2d','#f0386a',2,false,6);
+    for(let i=0;i<4;i++) petalo(i*1.571+.8,46,34,'#a01236','#f8587f',2,false,5);
+    for(let k=0;k<5;k++){x.strokeStyle=['rgba(255,170,190,.55)','rgba(70,0,20,.6)'][k%2]; x.lineWidth=2.4; x.beginPath(); x.arc(Math.cos(k)*2,Math.sin(k)*2,38-k*7,k*1.3,k*1.3+3.6); x.stroke();}
+    disco(11,'#ff9ab5','#a01236');
+    x.strokeStyle='rgba(255,220,230,.6)'; x.lineWidth=1.6; x.beginPath(); x.arc(0,0,6,0,4.5); x.stroke();
+  }else{
+    // tulipán de lado, con tallo y hojas
+    const tallo=x.createLinearGradient(-5,0,5,0); tallo.addColorStop(0,'#2a8a5c'); tallo.addColorStop(.5,'#6fe0a8'); tallo.addColorStop(1,'#2a8a5c');
+    x.fillStyle=tallo; x.beginPath(); x.moveTo(-5,10); x.lineTo(-4,120); x.lineTo(4,120); x.lineTo(5,10); x.fill();
+    for(const d of [-1,1]){
+      const g=x.createLinearGradient(0,120,d*60,40); g.addColorStop(0,'#1f7a50'); g.addColorStop(1,'#7ee8b0');
+      x.fillStyle=g; x.beginPath(); x.moveTo(d*3,118); x.quadraticCurveTo(d*70,100,d*52,36); x.quadraticCurveTo(d*28,92,d*3,118); x.fill();
+      x.strokeStyle='rgba(255,255,255,.3)'; x.beginPath(); x.moveTo(d*4,114); x.quadraticCurveTo(d*44,92,d*50,42); x.stroke();
+    }
+    const copa=(dx,w,c0,c1,sombra)=>{
+      const g=x.createLinearGradient(0,-90,0,30); g.addColorStop(0,c1); g.addColorStop(1,c0);
+      x.shadowColor='rgba(50,0,25,.5)'; x.shadowBlur=sombra; x.fillStyle=g;
+      x.beginPath(); x.moveTo(dx-w,-70); x.bezierCurveTo(dx-w-14,-10,dx-w*.5,30,dx,34); x.bezierCurveTo(dx+w*.5,30,dx+w+14,-10,dx+w,-70);
+      x.quadraticCurveTo(dx+w*.5,-48,dx,-96); x.quadraticCurveTo(dx-w*.5,-48,dx-w,-70); x.fill(); x.shadowBlur=0;
+      x.strokeStyle='rgba(60,0,30,.3)'; x.stroke();
+    };
+    copa(0,40,'#c01a62','#ff8fbd',0);
+    copa(-14,28,'#d8307a','#ffb0d0',6);
+    copa(14,28,'#d8307a','#ffb0d0',6);
+    copa(0,24,'#e8458e','#ffd0e2',8);
+    x.strokeStyle='rgba(255,255,255,.35)'; x.lineWidth=1.4;
+    for(const dx of [-12,0,12]){x.beginPath(); x.moveTo(dx,24); x.quadraticCurveTo(dx*1.5,-20,dx*.8,-78); x.stroke();}
+  }
+  const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t;
+}
+const frasesFlor={"rosa": ["Si volviera a nacer, te buscaría en todos los idiomas.", "Eres mi primer pensamiento al despertar y mi última sonrisa al dormir.", "Amarte es la decisión más fácil que he tomado.", "No necesito mapa mientras tú seas mi camino.", "Me quema el silencio cuando no estás cerca.", "Tu mirada me desarma más que cualquier palabra.", "Quiero perderme en ti y no encontrar el camino de vuelta.", "Cada beso tuyo es una promesa que mi piel no olvida.", "Me enciendes con solo pronunciar mi nombre.", "Contigo el deseo no se apaga, solo aprende a quedarse.", "Tengo hambre de tus abrazos y sed de tu risa.", "Tus manos son el lugar donde quiero quedarme a vivir.", "Me haces querer detener el tiempo para quedarme en tus labios.", "Eres la tentación a la que siempre quiero volver.", "Quiero aprenderme tu cuerpo como se aprende un poema favorito.", "A tu lado, la noche se vuelve demasiado corta.", "Tu voz en mi oído es mi fuego favorito.", "No hay distancia que enfríe lo que siento por ti.", "Me tiembla el alma cada vez que te acercas.", "Quiero despertar enredado en ti todas las mañanas.", "Eres el incendio que nunca quiero apagar.", "Tu piel es el mapa que quiero recorrer despacio.", "Besarte es mi forma favorita de decir lo que no cabe en palabras.", "Contigo aprendí que desear también es una forma de amar.", "Me vuelves loco de la manera más hermosa.", "Quiero ser el suspiro que se te escapa cuando piensas en mí.", "Tu abrazo es mi lugar prohibido favorito.", "Mi corazón late más fuerte cuando tu nombre aparece.", "Eres mi pecado más dulce y mi mejor decisión.", "Esta noche y todas, quiero ser tuyo y que seas mía.", "Cuando me miras así, olvido hasta cómo respirar.", "Mi piel te extraña aun antes de que te vayas.", "Quiero ser la razón por la que tu corazón se acelera.", "Eres el deseo más bonito que me ha pasado."], "gerbera": ["Tu sonrisa es mi flor favorita.", "Eres la razón por la que el mundo me parece más bonito.", "Contigo, hasta lo simple se vuelve una fiesta.", "Quiero florecer a tu lado todas las primaveras.", "Me enamoro de ti otra vez cada vez que te ríes.", "Sigo sintiendo mariposas, como el primer día.", "Eres la casualidad más linda de mi vida.", "Mi día se ilumina cuando veo tu nombre en mi pantalla.", "Contigo todo es mejor, hasta el café de la mañana.", "No sé qué hiciste, pero ahora pienso en ti todo el día.", "Me gustas en lo pequeño: en tu risa, en tu mirada, en tus manías.", "Eres mi emoción favorita.", "Cada vez que te veo, siento que todo vuelve a empezar.", "Me gusta cómo se ve el mundo cuando estás en él.", "Tengo el corazón lleno de flores desde que llegaste.", "Eres mi suerte con forma de persona.", "Pensarte me hace sonreír sin darme cuenta.", "Contigo hasta esperar se siente bonito.", "Me encanta cómo me haces sentir en casa en cualquier lugar.", "Tu felicidad se volvió mi felicidad favorita.", "Me enamoré de tu forma de ser antes de darme cuenta.", "Eres ese plan que siempre quiero repetir.", "Cada detalle tuyo es un motivo más para quererte.", "Hasta el cielo se ve más azul cuando pienso en ti.", "Mis días favoritos son todos los que empiezan contigo.", "Eres la canción que quiero escuchar toda la vida.", "A ti te elijo hoy, mañana y siempre.", "Ojalá pudieras ver lo bonita que te ves cuando no te das cuenta.", "Tu risa es el sonido que más quiero guardar.", "Me sorprendo sonriendo solo porque existes.", "Si el amor tiene color, el mío tiene el tuyo.", "Hay días en que solo quiero que sean contigo.", "Eres mi alegría con nombre propio."], "tulipan": ["Hay personas que son hogar, y tú eres el mío.", "Contigo, hasta el silencio sabe a poesía.", "Contigo aprendí que el amor también es un lugar donde descansar.", "Tu nombre es mi palabra favorita en cualquier idioma.", "Quiero envejecer contigo y seguir eligiéndote cada día.", "Eres mi calma en medio de cualquier tormenta.", "Te amo en lo bueno, en lo difícil y en lo que aún no sabemos.", "Mi amor por ti no se gasta: se hace más grande con el tiempo.", "Tú eres el sueño al que no quiero despertar.", "Contigo entendí que amar es cuidar, esperar y quedarse.", "Eres mi lugar seguro y mi mayor aventura.", "Si el universo se repitiera, te escogería de nuevo.", "Tu alma y la mía hablan el mismo idioma.", "Mi corazón te reconoció antes de que yo supiera tu nombre.", "No eres mi mitad: eres mi compañera de camino completa.", "Quiero ser tu refugio, tu risa y tu hogar.", "Amarte es lo más sencillo y lo más grande que me ha pasado.", "Contigo, el futuro deja de dar miedo.", "Todo lo bonito que sé del amor lo aprendí de ti.", "Eres el capítulo que quiero releer toda la vida.", "Aunque cambien las estaciones, mi amor por ti florece igual.", "En tus brazos el mundo se detiene y todo está bien.", "Prometo cuidarte como se cuida lo que no tiene precio.", "Tú eres mi para siempre favorito.", "Mi mejor versión existe porque tú crees en ella.", "Te amo más allá de las palabras, los idiomas y los años.", "Mi vida tiene sentido contigo en ella.", "Quiero ser tu mejor recuerdo y tu mejor mañana.", "Con tu amor aprendí que sí existen los finales felices.", "Si me pierdo, que sea en tu mirada.", "Mi corazón ya te eligió, y no piensa cambiar de opinión.", "Tú y yo no tenemos caminos separados: tú eres mi camino.", "Mi amor por ti es el idioma que todos los idiomas entienden."]};
+const flores=[];
+// 100 flores, cada una con su propia frase
+const texturas={};
+function sembrar(){
+  for(const f of flores) scene.remove(f);
+  flores.length=0; leidas=0;
+  ['rosa','gerbera','tulipan'].forEach(tipo=>{
+    const tex=texturas[tipo]||(texturas[tipo]=dibujar(tipo));
+    frasesFlor[tipo].forEach(txt=>{
+      const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false,rotation:R(-.5,.5)}));
+      sp.userData={tipo,frase:txt,muriendo:false,fade:1,ang:R(0,6.283),rad:R(3.5,9.5),y:R(-3,7.5),vel:R(.03,.12)*(Math.random()<.5?-1:1),fase:R(0,6),k:1,t:R(1,1.4)};
+      sp.scale.set(1.3,1.3,1); scene.add(sp); flores.push(sp);
+    });
+  });
+  if(typeof pista!=='undefined'){pista.style.opacity=1; pista.textContent='✿ Toca las flores: cada una guarda una frase ✿';}
+}
+function flotar(t){
+  for(let n=flores.length-1;n>=0;n--){
+    const f=flores[n], d=f.userData;
+    f.position.set(Math.cos(d.ang+t*d.vel)*d.rad, d.y+Math.sin(t*.7+d.fase)*.35, Math.sin(d.ang+t*d.vel)*d.rad);
+    if(d.muriendo){
+      d.fade-=.025; f.material.opacity=Math.max(0,d.fade);
+      f.scale.setScalar(1.3*d.t*(1.6+(1-d.fade)*.8));
+      if(d.fade<=0){scene.remove(f); flores.splice(n,1);}
+    }else{ d.k+=(1-d.k)*.1; f.scale.setScalar(1.3*d.t*d.k); }
+  }
+}
+const caja=document.getElementById('frase'), pista=document.getElementById('pista'), rayo=new THREE.Raycaster();
+let ocultar=0, ini=[0,0], leidas=0;
+sembrar();
+el.addEventListener('pointerdown',e=>ini=[e.clientX,e.clientY]);
+el.addEventListener('click',e=>{
+  if(Math.hypot(e.clientX-ini[0],e.clientY-ini[1])>6) return;
+  rayo.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1)),cam);
+  const h=rayo.intersectObjects(flores.filter(f=>!f.userData.muriendo))[0];
+  clearTimeout(ocultar);
+  if(!h){(caja.classList.remove('on'),document.body.classList.remove('fon'));return;}
+  const d=h.object.userData;
+  caja.textContent=d.frase; caja.classList.add('on'); document.body.classList.add('fon');
+  d.muriendo=true; leidas++;
+  const quedan=flores.filter(f=>!f.userData.muriendo).length;
+  pista.textContent=quedan?'♥ Quedan '+quedan+' flores por descubrir':'♥ Descubriste todas las frases';
+  ocultar=setTimeout(()=>(caja.classList.remove('on'),document.body.classList.remove('fon')),6000);
+});
 (function anima(){
   requestAnimationFrame(anima);
   const t=(performance.now()-t0)/1000;
-  uni.t.value=t;
+  uni.t.value=t; flotar(t);
   // los idiomas pasan uno por uno
   const p=pares[Math.floor(t/1.3)%pares.length];
   if(ver.dataset.i!==p[0]){ver.dataset.i=p[0];ver.firstChild.textContent=p[1];ver.lastChild.textContent=p[0];}
@@ -236,7 +351,7 @@ el.addEventListener('wheel',e=>{e.preventDefault();tomar();zoom(Math.exp(e.delta
   }
   cam.lookAt(mira);
   document.getElementById('n').textContent=Math.floor(total*Math.min(1,t/6)).toLocaleString('en-US');
-  document.getElementById('cita').style.opacity=t>25?1:0;
+  document.getElementById('cita').style.opacity=flores.length===0?1:0;
   renderer.render(scene,cam);
 })();
 // Los navegadores solo permiten sonido después de un toque
@@ -248,3 +363,4 @@ addEventListener('pointerdown',e=>{if(e.target!==son) mus.play().catch(()=>{})},
 </script>
 </body>
 </html>
+ 
