@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El lenguaje del amor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#2a0b22 0,#0d040f 50%,#030105 100%);color:#fff;font-family:system-ui,sans-serif}
 canvas{display:block;touch-action:none}
@@ -17,23 +19,188 @@ button{right:14px;bottom:14px;background:none;border:1px solid #864;color:#fbd;b
 #pausa{left:14px;right:auto}
 #son{top:14px;bottom:auto}
 #frase{bottom:150px;left:50%;z-index:5;width:min(80%,360px);box-sizing:border-box;padding:18px 22px;transform:translateX(-50%) scale(.9);background:rgba(30,8,24,.85);border:1px solid #ff8fb8;border-radius:18px;text-align:center;font:italic 20px/1.4 Georgia,serif;color:#ffe3ee;box-shadow:0 0 30px #ff4f9455;opacity:0;pointer-events:none;transition:opacity .5s,transform .5s}
-#frase.on{opacity:1;transform:translateX(-50%) scale(1)}
+#frase.on{pointer-events:auto;opacity:1;transform:translateX(-50%) scale(1)}
 body.fon #cita{opacity:0!important}
-#pista{top:14px;width:100%;left:0;text-align:center;font-size:13px;color:#ffc4dc;pointer-events:none;transition:opacity 1s}
+#pista{top:12px;width:68%;left:16%;text-align:center;pointer-events:none;transition:opacity 1s}
+#intro{top:0;left:0;width:100%;height:100%;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 18% 28%,#6b1450bb 0,transparent 42%),radial-gradient(circle at 82% 72%,#3b1272bb 0,transparent 45%),radial-gradient(circle at 50% 50%,#2a0b24 0,#12041a 60%,#030105 100%);background-size:140% 140%,140% 140%,100% 100%;animation:aurora 14s ease-in-out infinite alternate;transition:opacity 1.8s}
+@keyframes aurora{from{background-position:0% 0%,100% 100%,0 0}to{background-position:100% 100%,0% 0%,0 0}}
+#intro.fuera{opacity:0;pointer-events:none}
+#forma{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+#intro.formando>*:not(canvas){opacity:0!important;pointer-events:none;transition:opacity .8s}
+#fondo{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#trazo{position:absolute;z-index:-1;left:50%;top:48%;width:min(88vw,520px);transform:translate(-50%,-50%);overflow:visible;filter:drop-shadow(0 0 7px #ff4f94) drop-shadow(0 0 22px #ff4f9488);opacity:.55;pointer-events:none}
+#trazoPath{stroke-dasharray:1;stroke-dashoffset:1;animation:dibuja 6s ease-in-out .4s forwards,late 1.6s ease-in-out 6.4s infinite;transform-origin:50% 50%;transform-box:fill-box}
+@keyframes dibuja{to{stroke-dashoffset:0}}
+@keyframes late{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+#titulo{position:static;font:600 clamp(56px,16vw,92px)/1 'Dancing Script',Georgia,cursive;margin-bottom:10px;background:linear-gradient(100deg,#ffb3d1 20%,#fff 45%,#ff6fa5 60%,#ffb3d1 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px #ff4f94aa);animation:brilla 4s linear infinite,sube 2s ease-out both}
+@keyframes brilla{to{background-position:-250% 0}}
+@keyframes sube{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:none}}
+#intro::after{content:'';position:absolute;inset:14px;border:1px solid rgba(255,143,184,.35);border-radius:24px;box-shadow:inset 0 0 40px rgba(255,79,148,.22),0 0 24px rgba(255,79,148,.2);pointer-events:none;transition:opacity .8s}
+#intro.formando::after{opacity:0}
+.pal{display:inline-block;white-space:nowrap}
+.letra{display:inline-block;opacity:0;transform:translateY(14px);filter:blur(7px);animation:letra .9s ease-out forwards}
+@keyframes letra{to{opacity:1;transform:none;filter:none}}
+#linea{position:static;min-height:120px;width:86%;max-width:560px;text-align:center;font:600 33px/1.35 'Dancing Script',Georgia,serif;color:#ffe3ee;text-shadow:0 0 18px #ff4f94aa;opacity:0;transition:opacity 1.1s}
+#linea.on{opacity:1}
+#puntos{position:static;display:flex;gap:10px;margin-top:14px;color:#ff8fb8;font-size:15px}
+#puntos span{transition:color .6s,transform .6s}
+#puntos span.on{color:#ff2f7f;transform:scale(1.3);text-shadow:0 0 10px #ff4f94}
+.cor{background:none;border:0;border-radius:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:1px;color:#ffd3e2;font:12px 'Dancing Script',cursive;text-shadow:0 0 6px #000}
+.cor i{width:56px;height:51px;display:grid;place-items:center;padding-bottom:5px;box-sizing:border-box;font-style:normal;font-size:19px;color:#fff;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 29'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ff7aae'/%3E%3Cstop offset='1' stop-color='%23c2185b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M16 28.5C-6 12 6-4 16 6.5 26-4 38 12 16 28.5z'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 8px #ff4f94);transition:transform .2s}
+.cor:active i{transform:scale(.88)}
+.cor small{font-size:15px}
+#entrar{position:static;margin-top:26px;opacity:0;pointer-events:none;transition:opacity 1.4s;width:138px;height:126px;border:0;padding:0 0 16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 29'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ff7aae'/%3E%3Cstop offset='1' stop-color='%23c2185b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M16 28.5C-6 12 6-4 16 6.5 26-4 38 12 16 28.5z'/%3E%3C/svg%3E") center/contain no-repeat;color:#fff;font:600 25px 'Dancing Script',cursive;text-shadow:0 0 8px #7a0b3d;filter:drop-shadow(0 0 18px #ff4f94);animation:lat 1.6s infinite}
+#entrar.on{opacity:1;pointer-events:auto}
+#pista{font:500 22px/1.2 'Dancing Script',Georgia,cursive;color:#ffc4dc;text-shadow:0 0 12px #ff4f94;animation:suave 3s ease-in-out infinite}
+@keyframes suave{0%,100%{opacity:.75}50%{opacity:1}}
+#lista{top:90px;bottom:auto}
+#menu{top:165px;right:14px;z-index:6;display:none;flex-direction:column;gap:6px;width:min(70vw,260px);max-height:50vh;overflow:auto;padding:10px;background:rgba(30,8,24,.92);border:1px solid #ff8fb8;border-radius:16px}
+#menu.on{display:flex}
+#menu button{position:static;flex:none;text-align:left;color:#ffe3ee;overflow-wrap:anywhere}
+#menu button.activa{background:#c2185b;border-color:#ff8fb8}
 </style>
 </head>
 <body>
+<div id="intro"><canvas id="fondo"></canvas><canvas id="forma"></canvas><svg id="trazo" viewBox="0 0 100 90" aria-hidden="true"><defs><linearGradient id="gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb3d1"/><stop offset="1" stop-color="#ff2f7a"/></linearGradient></defs><path id="trazoPath" d="M50 84C-18 38 14 -6 50 24 86 -6 118 38 50 84z" fill="none" stroke="url(#gt)" stroke-width="1.4" stroke-linecap="round" pathLength="1"/></svg><div id="titulo">Para ti</div><div id="linea"></div><div id="puntos"></div><button id="entrar" class="gran">Entrar</button></div>
 <div id="hud"><b id="n">0</b>veces te amo</div>
 <div id="ver"><strong></strong><br><small></small></div>
 <div id="frase"></div>
-<div id="pista">✿ Toca las flores: cada una guarda una frase ✿</div>
+<div id="pista">♡ Cada flor guarda algo que quiero decirte. Tócalas ♡</div>
 <div id="cita">Te amo 3 millones, preciosa.<br>No tenemos caminos separados porque tú eres mi camino<br>y siempre vas a ser mi camino. ♥</div>
-<button id="pausa">❚❚ Detener flor</button>
-<audio id="mus" src="cancion.mp3.mp3" loop preload="auto"></audio>
-<button id="son">♪ Música</button>
-<button id="rep">↻ Repetir</button>
+<button id="pausa" class="cor"><i>❚❚</i><small>Detener</small></button>
+<audio id="mus" src="" preload="auto"></audio>
+<button id="son" class="cor"><i>♪</i><small>Música</small></button>
+<button id="rep" class="cor"><i>↻</i><small>Repetir</small></button>
+<button id="lista" class="cor"><i>☰</i><small>Canciones</small></button>
+<div id="menu"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+// Introducción: frases que aparecen una a una antes de mostrar la flor
+const canciones=["cancion.mp3.mp3","cancion2.mp3","cancion3.mp3","cancion4.mp3","cancion5.mp3"];
+document.getElementById("mus").src=canciones[0];
+// Nombres que se ven en el menú, en el mismo orden que los archivos
+const titulos=["","My girl","Patadas de ahogado","Morfina","Sabes una cosa"];
+const guion=['Hay historias que no terminan, solo se quedan esperando.','Quise decirte algo, pero las palabras no me alcanzaron.','Así que escribí “te amo” en más de cien idiomas…','…y las convertí en una flor.','Dentro de ella hay flores que guardan lo que siento.','Tómate tu tiempo. Esto es solo para ti.'];
+const introEl=document.getElementById('intro'), lineaEl=document.getElementById('linea'), entrarBt=document.getElementById('entrar');
+let paso=0, enIntro=true;
+const puntos=document.getElementById('puntos');
+guion.forEach(()=>{const p=document.createElement('span'); p.textContent='♥'; puntos.appendChild(p);});
+// fondo de corazones que suben
+const cf=document.getElementById('fondo'), cc=cf.getContext('2d');
+const ajusta=()=>{cf.width=innerWidth; cf.height=innerHeight;}; ajusta(); addEventListener('resize',ajusta);
+const lluvia=Array.from({length:80},()=>({x:Math.random(),y:Math.random(),s:5+Math.random()*15,v:.012+Math.random()*.045,f:Math.random()*6,h:318+Math.random()*40,a:.25+Math.random()*.55}));
+function pintaCorazon(c,x,y,s){c.beginPath();c.moveTo(x,y+s*.9);c.bezierCurveTo(x+s*1.5,y-s*.1,x+s*.9,y-s*1.1,x,y-s*.4);c.bezierCurveTo(x-s*.9,y-s*1.1,x-s*1.5,y-s*.1,x,y+s*.9);c.fill();}
+const brillitos=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),f:Math.random()*6,s:1.5+Math.random()*3.5}));
+let antes=performance.now();
+(function lluviaLoop(now){
+  if(!introEl.isConnected) return;
+  requestAnimationFrame(lluviaLoop);
+  const dt=Math.min(.05,(now-antes)/1000||0); antes=now; const T=now/1000;
+  cc.clearRect(0,0,cf.width,cf.height);
+  for(const b of brillitos){
+    const a=Math.max(0,Math.sin(T*1.8+b.f)); if(a<.05) continue;
+    cc.shadowBlur=0; cc.strokeStyle='rgba(255,230,242,'+a*.9+')'; cc.lineWidth=1;
+    const bx=b.x*cf.width, by=b.y*cf.height, r=b.s*(1+a);
+    cc.beginPath(); cc.moveTo(bx-r,by); cc.lineTo(bx+r,by); cc.moveTo(bx,by-r); cc.lineTo(bx,by+r); cc.stroke();
+  }
+  for(const q of lluvia){
+    q.y-=q.v*dt*6; if(q.y<-.06){q.y=1.06;q.x=Math.random();}
+    const px=(q.x+Math.sin(T*.6+q.f)*.012)*cf.width, py=q.y*cf.height;
+    const col='hsla('+q.h+',90%,66%,'+(q.a*(.65+.35*Math.sin(T*2+q.f)))+')';
+    cc.fillStyle=col; cc.shadowColor=col; cc.shadowBlur=14; pintaCorazon(cc,px,py,q.s);
+  }
+})(antes);
+function mostrar(){
+  let n=0;
+  if(!enIntro) return;
+  if(paso>=guion.length){entrarBt.classList.add('on');return;}
+  lineaEl.innerHTML=guion[paso].split(' ').map(w=>'<span class="pal">'+[...w].map(ch=>'<span class="letra" style="animation-delay:'+((n++)*.05)+'s">'+ch+'</span>').join('')+'</span>').join(' '); lineaEl.classList.add('on'); puntos.children[paso].classList.add('on'); paso++;
+  setTimeout(()=>{lineaEl.classList.remove('on'); setTimeout(mostrar,1000);},4400);
+}
+setTimeout(mostrar,700);
+function empezar(){
+  if(!enIntro) return; enIntro=false;
+  document.getElementById('mus').play().catch(()=>{});
+  introEl.classList.add('formando');
+  formacion();
+}
+// Efecto de túnel de corazones: anillos que brotan del centro y, al final, una dispersión brutal que da paso a la escena
+function formacion(){
+  const cv=document.getElementById('forma'), g=cv.getContext('2d');
+  cv.width=innerWidth; cv.height=innerHeight;
+  const W=cv.width, H=cv.height, cx=W/2, cy=H*.47, esc=Math.min(W,H)*.36, grande=Math.max(W,H);
+  const sp=['#ff3d7f','#ff6fa5','#ffb3d1','#ffffff'].map(c=>{
+    const o=document.createElement('canvas'); o.width=o.height=48; const q=o.getContext('2d');
+    q.translate(24,24); q.shadowColor=c; q.shadowBlur=9; q.fillStyle=c; q.beginPath(); q.moveTo(0,10);
+    q.bezierCurveTo(16,-1,10,-14,0,-6); q.bezierCurveTo(-10,-14,-16,-1,0,10); q.fill(); return o;
+  });
+  const corazon=th=>[Math.pow(Math.sin(th),3)*16/17, -(13*Math.cos(th)-5*Math.cos(2*th)-2*Math.cos(3*th)-Math.cos(4*th))/17-.147];
+  const gauss=()=>Math.random()+Math.random()+Math.random()-1.5;
+  const N=innerWidth<700?2300:3600, K=7, TF=7.6, pts=[];
+  for(let i=0;i<N;i++){
+    const anillo=Math.random()<.68, th=Math.random()*6.283, [hx,hy]=corazon(th);
+    pts.push({anillo, hx, hy, ph:anillo?(Math.floor(Math.random()*K)+Math.random()*.05)/K:Math.random(), v:anillo?.115:.05+Math.random()*.09,
+      jx:gauss(), jy:gauss(), sx:Math.random()*W, sy:Math.random()*H, ta:Math.random()*1.4, tm:Math.random()*.9,
+      sz:anillo?3.2+Math.random()*3.2:2.2+Math.random()*3.4, tono:Math.random()<.55?0:1, sw:(Math.random()-.5)*150, rnd:Math.random(), ph2:Math.random()*6.283});
+  }
+  const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2, lim=x=>Math.max(0,Math.min(1,x));
+  const t0f=performance.now(); let lanzado=false;
+  (function cuadro(now){
+    if(!introEl.isConnected) return;
+    requestAnimationFrame(cuadro);
+    const T=(now-t0f)/1000, tf=T-TF;
+    // sacudida al estallar
+    const sh=tf>0&&tf<.6?(1-tf/.6)*14:0;
+    g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation='source-over'; g.clearRect(0,0,W,H);
+    g.setTransform(1,0,0,1,(Math.random()-.5)*sh,(Math.random()-.5)*sh);
+    g.globalCompositeOperation='lighter';
+    const latido=Math.pow(Math.max(0,Math.sin(T*4.4)),10)+.55*Math.pow(Math.max(0,Math.sin(T*4.4-1)),10);
+    // resplandor en forma de aro (el centro queda oscuro como en el túnel)
+    let brillo=lim((T-1.5)/2)*(.42+.2*latido)+lim((T-(TF-.8))/.8)*.55;
+    if(tf>0) brillo*=1-lim(tf/1.2);
+    if(brillo>0){const r=esc*1.7, gr=g.createRadialGradient(cx,cy,0,cx,cy,r);
+      gr.addColorStop(0,'rgba(255,60,130,0)'); gr.addColorStop(.38,'rgba(255,60,130,'+brillo*.5+')'); gr.addColorStop(1,'rgba(255,60,130,0)');
+      g.fillStyle=gr; g.fillRect(-20,-20,W+40,H+40);}
+    for(const p of pts){
+      const aparece=lim((T-p.ta)/.5);
+      // escala del anillo: crece desde el centro y se renueva sin parar
+      const ciclo=(p.ph+T*p.v)%1, s=.1+ciclo*(p.anillo?1.25:2.4);
+      const ancho=esc*s, jit=p.anillo?.012:.13;
+      let x=cx+p.hx*ancho+p.jx*ancho*jit*1.6, y=cy+p.hy*ancho+p.jy*ancho*jit*1.6;
+      // al comienzo los corazones viajan desde puntos dispersos hasta su anillo
+      const e=ease(lim((T-.8-p.tm)/2.4));
+      if(e<1){
+        const dx=x-p.sx, dy=y-p.sy, L=Math.hypot(dx,dy)||1, c=p.sw*Math.sin(Math.PI*e);
+        x=p.sx+dx*e+(-dy/L)*c+(e<=0?Math.sin(T*.8+p.ph2)*9:0); y=p.sy+dy*e+(dx/L)*c+(e<=0?Math.cos(T*.7+p.ph2)*9:0);
+      }
+      let alfa=aparece*(p.anillo?1:.65);
+      if(e>=1){ alfa*=lim((s-.1)/.1)*(1-lim((s-(p.anillo?1.1:2.1))/(p.anillo?.25:.3))); }
+      else alfa*=.7;
+      let size=p.sz*(.6+.5*s);
+      // dispersión brutal
+      if(tf>0){
+        const q=lim(tf/1.7), eo=1-Math.pow(1-q,3), ang=Math.atan2(y-cy,x-cx)+p.sw*.004*eo, dist=eo*grande*(.55+p.rnd*1.5);
+        x+=Math.cos(ang)*dist; y+=Math.sin(ang)*dist;
+        size*=1+eo*2.6; alfa*=1-lim((tf-.6)/1.6);
+        if(e<1) alfa=Math.max(alfa,aparece*.5*(1-lim((tf-.6)/1.6)));
+      }
+      g.globalAlpha=lim(alfa);
+      const t3=s<.28?3:s<.55?2:p.tono, d=size*2;
+      if(g.globalAlpha>.01) g.drawImage(sp[t3],x-d/2,y-d/2,d,d);
+    }
+    g.globalAlpha=1;
+    if(tf>0){
+      const q=lim(tf/1.5), fl=Math.exp(-tf*4.5);
+      if(fl>.02){g.fillStyle='rgba(255,205,230,'+Math.min(.85,fl)+')'; g.fillRect(-20,-20,W+40,H+40);}
+      g.strokeStyle='rgba(255,150,200,'+(1-q)*.9+')'; g.lineWidth=2+8*(1-q); g.shadowColor='#ff4f94'; g.shadowBlur=24;
+      g.beginPath(); g.arc(cx,cy,(1-Math.pow(1-q,3))*grande*.95,0,6.283); g.stroke(); g.shadowBlur=0;
+    }
+    if(tf>.3 && !lanzado){lanzado=true; introEl.classList.add('fuera'); if(window.__entrar) window.__entrar(); setTimeout(()=>introEl.remove(),2200);}
+  })(performance.now());
+}
+entrarBt.onclick=empezar;
+
+function iniciar(){
 const frases = ['Te amo'];
 const pares = [["Inglés", "I love you"], ["Español", "Te amo"], ["Francés", "Je t’aime"], ["Alemán", "Ich liebe dich"], ["Italiano", "Ti amo"], ["Portugués", "Eu te amo"], ["Catalán", "T’estimo"], ["Euskera", "Maite zaitut"], ["Gallego", "Quérote"], ["Neerlandés", "Ik hou van jou"], ["Danés", "Jeg elsker dig"], ["Noruego", "Jeg elsker deg"], ["Sueco", "Jag älskar dig"], ["Islandés", "Ég elska þig"], ["Feroés", "Eg elski teg"], ["Finés", "Minä rakastan sinua"], ["Estonio", "Ma armastan sind"], ["Letón", "Es tevi mīlu"], ["Lituano", "Aš tave myliu"], ["Polaco", "Kocham cię"], ["Checo", "Miluji tě"], ["Eslovaco", "Ľúbim ťa"], ["Húngaro", "Szeretlek"], ["Rumano", "Te iubesc"], ["Croata", "Volim te"], ["Esloveno", "Ljubim te"], ["Serbio", "Волим те"], ["Búlgaro", "Обичам те"], ["Macedonio", "Те сакам"], ["Ruso", "Я тебя люблю"], ["Ucraniano", "Я тебе кохаю"], ["Bielorruso", "Я цябе кахаю"], ["Griego", "Σ’ αγαπώ"], ["Albanés", "Të dua"], ["Turco", "Seni seviyorum"], ["Azerí", "Səni sevirəm"], ["Uzbeko", "Men seni sevaman"], ["Turcomano", "Men seni söýýärin"], ["Kazajo", "Мен сені жақсы көремін"], ["Kirguís", "Мен сени сүйөм"], ["Tártaro", "Мин сине яратам"], ["Mongol", "Би чамд хайртай"], ["Armenio", "Ես սիրում եմ քեզ"], ["Georgiano", "მე შენ მიყვარხარ"], ["Hebreo", "אני אוהב אותך"], ["Yidis", "איך האָב דיך ליב"], ["Árabe", "أحبك"], ["Persa", "دوستت دارم"], ["Urdu", "میں تم سے پیار کرتا ہوں"], ["Pastún", "زه تا سره مینه لرم"], ["Kurdo", "Ez ji te hez dikim"], ["Hindi", "मैं तुमसे प्यार करता हूँ"], ["Maratí", "माझं तुझ्यावर प्रेम आहे"], ["Nepalí", "म तिमीलाई माया गर्छु"], ["Bengalí", "আমি তোমাকে ভালোবাসি"], ["Panyabí", "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ"], ["Guyaratí", "હું તને પ્રેમ કરું છું"], ["Tamil", "நான் உன்னை காதலிக்கிறேன்"], ["Telugu", "నేను నిన్ను ప్రేమిస్తున్నాను"], ["Canarés", "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ"], ["Malayalam", "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു"], ["Cingalés", "මම ඔයාට ආදරෙයි"], ["Tailandés", "ฉันรักคุณ"], ["Lao", "ຂ້ອຍຮັກເຈົ້າ"], ["Jemer", "ខ្ញុំស្រលាញ់អ្នក"], ["Birmano", "မင်းကိုချစ်တယ်"], ["Vietnamita", "Anh yêu em"], ["Indonesio", "Aku cinta kamu"], ["Malayo", "Saya cintakan awak"], ["Tagalo", "Mahal kita"], ["Cebuano", "Gihigugma tika"], ["Javanés", "Aku tresna karo kowe"], ["Sundanés", "Abdi bogoh ka anjeun"], ["Mandarín", "我爱你"], ["Cantonés", "我愛你"], ["Japonés", "愛してる"], ["Coreano", "사랑해"], ["Suajili", "Nakupenda"], ["Zulú", "Ngiyakuthanda"], ["Xhosa", "Ndiyakuthanda"], ["Yoruba", "Mo nífẹ̀ẹ́ rẹ"], ["Hausa", "Ina son ki"], ["Igbo", "Ahụrụ m gị n’anya"], ["Amhárico", "እወድሃለሁ"], ["Somalí", "Waan ku jeclahay"], ["Afrikáans", "Ek is lief vir jou"], ["Shona", "Ndinokuda"], ["Setsuana", "Ke a go rata"], ["Sesoto", "Ke a u rata"], ["Lingala", "Nalingi yo"], ["Kinyarwanda", "Ndagukunda"], ["Malgache", "Tiako ianao"], ["Chichewa", "Ndimakukonda"], ["Esperanto", "Mi amas vin"], ["Latín", "Ego te amo"], ["Galés", "Rwy’n dy garu di"], ["Irlandés", "Is breá liom thú"], ["Gaélico escocés", "Tha gaol agam ort"], ["Bretón", "Da garout a ran"], ["Maltés", "Inħobbok"], ["Luxemburgués", "Ech hunn dech gär"], ["Frisón", "Ik hâld fan dy"], ["Corso", "Ti tengu caru"], ["Hawaiano", "Aloha au iā ‘oe"], ["Samoano", "Ou te alofa ia te oe"], ["Tongano", "‘Oku ou ‘ofa atu"], ["Maorí", "Kei te aroha au i a koe"], ["Fiyiano", "Au domoni iko"], ["Criollo haitiano", "Mwen renmen ou"], ["Guaraní", "Rohayhu"], ["Quechua", "Kuyayki"], ["Aimara", "Munsmawa"], ["Náhuatl", "Ni mits tlasojtla"]];
 
@@ -45,7 +212,7 @@ const cam = new THREE.PerspectiveCamera(45,1,.05,1500);
 function resize(){renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
 addEventListener('resize',resize); resize();
 
-
+// Atlas: cada frase se dibuja una vez y se reutiliza
 const atlas=document.createElement('canvas'); atlas.width=atlas.height=2048;
 const g=atlas.getContext('2d'); g.font='44px Georgia, serif'; g.fillStyle='#fff'; g.textBaseline='middle';
 const slots=frases.map((t,i)=>{
@@ -65,9 +232,9 @@ function vert(g,p,s,o,u,v,c,d,a){
   g.uv.push(u,v); g.color.push(c.r,c.g,c.b); g.delay.push(d); g.petalo.push(a);
 }
 let total=0;
-
+// Superficie: fondo suave para marcar la forma + frases encima
 function hoja(n,f,h,color,d0,a){
-
+  // Las frases se colocan en filas ordenadas, una junto a otra, para poder leerse
   const asp=slots[0].asp, u0=.012, u1=.985, M=48, tab=[u0], ac=[0];
   const ancho=u=>{let w=0,p=f(u,-.96); for(let k=1;k<=24;k++){const q=f(u,-.96+1.92*k/24); w+=q.distanceTo(p); p=q;} return w;};
   let prev=f(u0,0), area=0, wprev=ancho(u0);
@@ -111,7 +278,7 @@ function hoja(n,f,h,color,d0,a){
     }
   }
 }
-
+// Lirio: 6 pétalos largos en punta que se curvan hacia afuera
 for(let i=0;i<6;i++){
   const fuera=i<3, a=(fuera?i*2:i*2-5)*Math.PI/3;
   hoja(11500,(u,v)=>{
@@ -121,7 +288,7 @@ for(let i=0;i<6;i++){
     return V(r*Math.cos(a)-s*Math.sin(a), y, r*Math.sin(a)+s*Math.cos(a));
   },.12,new THREE.Color(fuera?'#ff5c93':'#ff9ec2'),2.5+(fuera?.8:0),a);
 }
-
+// Estambres amarillos y pistilo
 for(let i=0;i<7;i++){
   const a=i*Math.PI/3+.5, k=i<6?1:0;
   const eje_=u=>V(Math.cos(a)*1.1*u*u*k, .2+u*(k?3.3:3.8), Math.sin(a)*1.1*u*u*k);
@@ -131,7 +298,7 @@ for(let i=0;i<7;i++){
     return eje_(1).add(V((u-.5)*.55*Math.sin(a)+g*Math.cos(v*3.14), g*Math.sin(v*3.14), -(u-.5)*.55*Math.cos(a)));
   },.1,new THREE.Color(k?'#ffc400':'#ffee22'),4.5,99);
 }
-
+// Cáliz: une el tallo con los pétalos
 hoja(2800,(u,v)=>{
   const r=.09+.3*u*u, f=v*3.1416;
   return V(r*Math.cos(f), -.8+u*1.45, r*Math.sin(f));
@@ -167,7 +334,9 @@ void main(){
   float dist=-(modelViewMatrix*vec4(p,1.)).z;
   float lo=length(off)*${ESC.toFixed(2)}+.0001;
   p+=off*(max(1.,.0052*dist/lo)-1.)*e;
-  vUv=uv;vC=color;vE=e;
+  float tw=.5+.5*sin(t*3.+delay*37.+position.x*3.);
+  float onda=pow(.5+.5*sin(position.y*.45-t*1.7),8.);
+  vUv=uv;vC=color*(1.+e*(.9*pow(tw,12.)+.5*onda));vE=e;
   gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
 }`;
 const lirioGrupo=new THREE.Group(); lirioGrupo.scale.setScalar(ESC); scene.add(lirioGrupo);
@@ -181,7 +350,7 @@ function malla(g,fs,extra){
 malla(txt,`uniform sampler2D map;varying vec2 vUv;varying vec3 vC;
 void main(){float a=clamp(texture2D(map,vUv).a*1.7,0.,1.);if(a<.05)discard;gl_FragColor=vec4(vC,smoothstep(.05,.5,a));}`,{alphaToCoverage:true});
 
-
+// Resplandor y polvo de luz
 const h=document.createElement('canvas'); h.width=h.height=128;
 const hx=h.getContext('2d'), rg=hx.createRadialGradient(64,64,0,64,64,64);
 rg.addColorStop(0,'rgba(255,255,255,1)'); rg.addColorStop(.25,'rgba(255,255,255,.35)'); rg.addColorStop(1,'rgba(255,255,255,0)');
@@ -206,16 +375,18 @@ pg.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));
 const polvo=new THREE.Points(pg,new THREE.PointsMaterial({map:new THREE.CanvasTexture(cz),vertexColors:true,size:1.5,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
 scene.add(polvo);
 
-
+// Cámara: [segundo, ángulo, distancia, altura cámara, altura mirada]
 const K=[[0,0,15,2,-.5],[7,.8,12,3,-.3],[11,1.6,6,7.5,1.6],[15,2.6,4.5,2.2,1.5],[19,3.8,8,6,.8],[23,5,11,4,0],[27,6.283,16,4,-.8]];
-let t0=performance.now(), libre=false, th=0, ph=1.4, dist=11, quieta=false, abreFijo=0;
+let t0=performance.now(); window.__entrar=()=>{t0=performance.now();};
+let libre=false, th=0, ph=1.4, dist=11, quieta=false, abreFijo=0;
 const mira=V(0,0,0), dedos=new Map();
 const ver=document.getElementById('ver');
 const el=renderer.domElement;
 const bq=document.getElementById('pausa');
-document.getElementById('rep').onclick=()=>{sembrar();t0=performance.now();libre=false;quieta=false;bq.textContent='❚❚ Detener flor'};
+function etBq(){bq.firstChild.textContent=quieta?'▶':'❚❚'; bq.lastChild.textContent=quieta?'Mover':'Detener';}
+document.getElementById('rep').onclick=()=>{sembrar();t0=performance.now();libre=false;quieta=false;etBq()};
 bq.onclick=()=>{quieta=!quieta;abreFijo=uni.abre.value;bq.textContent=quieta?'▶ Mover flor':'❚❚ Detener flor'};
-function tomar(){ 
+function tomar(){ // el control pasa a la persona desde la vista actual
   if(libre) return; libre=true;
   const o=cam.position.clone().sub(mira); dist=o.length();
   th=Math.atan2(o.x,o.z); ph=Math.acos(o.y/dist);
@@ -244,15 +415,15 @@ el.onpointermove=e=>{
   dedos.set(e.pointerId,[e.clientX,e.clientY]);
 };
 el.addEventListener('wheel',e=>{e.preventDefault();tomar();zoom(Math.exp(e.deltaY*.001))},{passive:false});
-
+// Flores flotantes que revelan frases al tocarlas
 function dibujar(tipo){
   const c=document.createElement('canvas'); c.width=c.height=256; const x=c.getContext('2d');
   x.translate(128,128); x.lineJoin='round'; x.lineCap='round';
-
+  // halo suave detrás de cada flor
   const col={gerbera:'255,120,90',rosa:'255,40,90',lirio:'255,110,170'}[tipo];
   const hg=x.createRadialGradient(0,0,10,0,0,126); hg.addColorStop(0,`rgba(${col},.35)`); hg.addColorStop(1,`rgba(${col},0)`);
   x.fillStyle=hg; x.fillRect(-128,-128,256,256);
-
+  // pétalo con degradado, borde y nervadura
   const petalo=(ang,largo,ancho,c0,c1,dist=0,nerv=true,sombra=0)=>{
     x.save(); x.rotate(ang); x.translate(0,-dist);
     const g=x.createLinearGradient(0,0,0,-largo); g.addColorStop(0,c0); g.addColorStop(1,c1);
@@ -281,7 +452,7 @@ function dibujar(tipo){
     disco(11,'#ff9ab5','#a01236');
     x.strokeStyle='rgba(255,220,230,.6)'; x.lineWidth=1.6; x.beginPath(); x.arc(0,0,6,0,4.5); x.stroke();
   }else{
-
+    // lirio visto de frente: 6 pétalos en punta, pecas, estambres con antera
     const punta=(ang,largo,ancho,c0,c1,sombra)=>{
       x.save(); x.rotate(ang);
       const g=x.createLinearGradient(0,0,0,-largo); g.addColorStop(0,c0); g.addColorStop(.55,c1); g.addColorStop(1,'#ffe3ee');
@@ -311,17 +482,23 @@ function dibujar(tipo){
     x.strokeStyle='#d9f5a0'; x.lineWidth=3; x.beginPath(); x.moveTo(0,0); x.lineTo(0,-34); x.stroke();
     x.fillStyle='#ff9e2c'; x.beginPath(); x.arc(0,-36,3.5,0,7); x.fill();
   }
+  // gotas de rocío y destellos
+  for(let k=0;k<5;k++){const a=Math.random()*6.283, r=20+Math.random()*60, gx=Math.cos(a)*r, gy=Math.sin(a)*r;
+    x.fillStyle='rgba(255,255,255,.55)'; x.beginPath(); x.arc(gx,gy,2.6,0,7); x.fill();
+    x.fillStyle='rgba(255,255,255,.9)'; x.beginPath(); x.arc(gx-.8,gy-.8,1,0,7); x.fill();}
+  for(let k=0;k<4;k++){const a=Math.random()*6.283, r=15+Math.random()*75;
+    x.save(); x.translate(Math.cos(a)*r,Math.sin(a)*r); x.shadowColor='#fff'; x.shadowBlur=8; x.strokeStyle='rgba(255,255,255,.9)'; x.lineWidth=1.3;
+    x.beginPath(); x.moveTo(-6,0); x.lineTo(6,0); x.moveTo(0,-6); x.lineTo(0,6); x.stroke(); x.restore();}
   const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t;
 }
 const frasesFlor={"rosa": ["Todavía me acuerdo de cómo se sentía tu piel cuando me abrazabas.", "Te extraño en cada beso que no he podido darte.", "Aún me tiembla el alma cuando recuerdo tus labios.", "Quiero volver a perderme en tu mirada.", "Mi corazón sigue buscando tu abrazo cada noche.", "Hay noches en que el silencio huele a ti.", "Me encantaría una noche más a tu lado, hablando hasta que amanezca.", "Me haces falta en todas las formas en que se puede extrañar a alguien.", "Tu voz sigue siendo mi canción favorita.", "Todavía te pienso al despertar y al dormir.", "Quiero volver a ser el motivo de tu sonrisa.", "Extraño tus manos entrelazadas con las mías.", "Nadie me hizo sentir lo que sentí contigo.", "Tu recuerdo me enciende y me abraza al mismo tiempo.", "Quiero besarte despacio, como si el tiempo nunca se hubiera ido.", "Mi piel no olvida lo que tus caricias le enseñaron.", "Te sigo deseando con el mismo corazón de la primera vez.", "Si tu mirada me encuentra de nuevo, me vuelvo a enamorar.", "Quiero despertar contigo y quedarme en esa mañana para siempre.", "Eres el deseo que ningún tiempo ha logrado apagar.", "Cada vez que escucho tu nombre, el corazón me late más fuerte.", "Mi mejor lugar sigue siendo el hueco de tu abrazo.", "Aún guardo tu perfume en mis recuerdos favoritos.", "Quiero volver a escuchar tu risa pegada a mi oído.", "Mi corazón te escoge, aun cuando la vida nos separó.", "Nada me hace sentir tan vivo como imaginarte cerca.", "Cierro los ojos y todavía te siento conmigo.", "Volvería a empezar contigo desde el primer beso.", "Eres mi tentación más bonita y mi mejor recuerdo.", "Te deseo con el alma y con todo lo que soy.", "Me hace falta tu piel, tu risa y tu forma de mirarme.", "Quiero tenerte cerca, sin prisas, sin miedo y sin adioses.", "Todavía me desarmas con una sola sonrisa.", "Mi amor por ti sigue ardiendo, aunque nadie lo vea."], "gerbera": ["Sigo enamorado de la forma en que me hacías reír.", "Tu sonrisa sigue siendo mi flor favorita.", "Todavía sonrío cuando recuerdo nuestros mejores días.", "Fuiste, eres y serás la casualidad más linda de mi vida.", "Aprendí a quererte hasta en los detalles más pequeños.", "Nunca dejé de guardar tus recuerdos como un tesoro.", "Cada canción que suena me trae de vuelta tu nombre.", "Quiero volver a ser parte de tus días buenos.", "Eres la alegría que mi vida no ha podido reemplazar.", "Me enamoré de ti otra vez, sin darme cuenta de que nunca había dejado de hacerlo.", "Tu risa sigue siendo el sonido más bonito que conozco.", "Si te veo reír otra vez, ya habré ganado el día.", "Contigo hasta lo simple se volvía una fiesta.", "Echo de menos nuestros planes pequeños y nuestras tardes sin prisa.", "Mi corazón aprendió a latir a tu ritmo.", "No sé qué tiene tu mirada, pero siempre me hace volver a casa.", "Hay días que se sienten incompletos sin tu mensaje.", "Ojalá pudieras ver lo mucho que sonrío cuando pienso en ti.", "Contigo conocí lo que es sentirse en casa.", "Me enseñaste a ver el mundo con más color.", "Aún me hacen sonreír las cosas que solo tú entendías.", "Quiero volver a escucharte decir mi nombre con cariño.", "Eres mi recuerdo favorito y mi deseo más bonito.", "Si el amor tiene color, el mío todavía tiene el tuyo.", "Daría lo que fuera por volver a ver tu sonrisa de frente.", "Todo lo bonito que pasó contigo sigue vivo en mí.", "Cada flor me recuerda lo bonita que eres.", "Sigo guardando un lugar para ti en mi mejor canción.", "Quiero volver a escribir contigo nuestra mejor historia.", "Los días contigo siempre fueron mis días favoritos.", "Aunque pase el tiempo, tu recuerdo florece igual.", "Gracias por cada instante bonito que me regalaste.", "Mi alegría todavía tiene tu nombre."], "lirio": ["Si me das otra oportunidad, te cuidaría como mereces.", "Quiero ser mejor para ti, y también para mí.", "Aprendí a valorar lo que teníamos, y quiero demostrártelo.", "Prometo escucharte más, abrazarte más y quererte mejor.", "Mi corazón aprendió la lección y todavía te elige.", "Quiero volver a ser tu refugio.", "Si el destino quiere, nuestros caminos se vuelven a encontrar.", "Te amo con calma, con paciencia y sin condiciones.", "Quiero ganarme de nuevo tu confianza, paso a paso.", "Hay personas que son hogar, y tú sigues siendo el mío.", "No tengo prisa, solo la esperanza de volver a tu lado.", "Mi amor por ti no se acabó, solo aprendió a esperar.", "Si me dejas, quiero volver a empezar contigo desde cero.", "Tú y yo no tenemos caminos separados, tú eres mi camino.", "Te elijo hoy, mañana y todas las veces que la vida me deje.", "Ojalá algún día me mires otra vez con ese cariño de antes.", "Quiero ser el capítulo que decidas volver a leer.", "Por ti sería mejor cada día.", "Entendí que amar también es cuidar, esperar y quedarse.", "Tu felicidad me importa más que mi orgullo.", "Aunque cambien las estaciones, mi amor por ti florece igual.", "Si el universo se repitiera, te escogería de nuevo.", "Quiero envejecer contigo y seguir eligiéndote cada día.", "Lo mejor de mi vida sigue siendo haberte conocido.", "Te prometo un amor más maduro, más sincero y más tuyo.", "Mi corazón te reconoció antes de que yo supiera tu nombre.", "Me quedo con la esperanza de volver a abrazarte.", "Eres el amor que quiero cuidar toda la vida.", "Si algún día me perdonas, empezaremos el mejor capítulo de nuestra historia.", "Mi amor por ti es el idioma que todos los idiomas entienden.", "Te amo más allá de las palabras, los idiomas y los años.", "Tu nombre sigue siendo mi palabra favorita en cualquier idioma.", "Quiero volver a ser tuyo, y que tú seas mía, sin miedos."]};
 const flores=[];
-
+// 100 flores, cada una con su propia frase
 const texturas={};
-function ubicar(){ 
-  let c;
-  do{ c=V(R(-130,130),R(-70,85),R(-130,130)); }
-  while(Math.abs(c.x)<32 && Math.abs(c.z)<32 && c.y>-38 && c.y<32);
-  return {c, esc:.6+c.length()*.03};
+function ubicar(){ // repartidas por todo el universo, en todas direcciones y a distintas distancias
+  const r=40+230*Math.cbrt(Math.random()), a=R(0,6.283), el=Math.asin(R(-.85,.85));
+  const c=V(r*Math.cos(el)*Math.cos(a), r*Math.sin(el), r*Math.cos(el)*Math.sin(a));
+  return {c, esc:.6+r*.012};
 }
 function sembrar(){
   for(const f of flores) scene.remove(f);
@@ -329,23 +506,30 @@ function sembrar(){
   ['rosa','gerbera','lirio'].forEach(tipo=>{
     const tex=texturas[tipo]||(texturas[tipo]=dibujar(tipo));
     frasesFlor[tipo].forEach(txt=>{
-      const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false,rotation:R(-.5,.5)}));
-      sp.userData={tipo,frase:txt,muriendo:false,fade:1,...ubicar(),A:R(1.5,5),w:[R(.15,.4),R(.2,.5),R(.15,.4)],ph:[R(0,6),R(0,6),R(0,6)],k:1,t:R(1,1.4)}; sp.userData.t*=sp.userData.esc;
-      sp.scale.set(1.3,1.3,1); scene.add(sp); flores.push(sp);
+      const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false,rotation:0}));
+      sp.userData={r0:R(-.5,.5),tipo,frase:txt,muriendo:false,fade:1,...ubicar(),A:R(2,9),w:[R(.15,.4),R(.2,.5),R(.15,.4)],ph:[R(0,6),R(0,6),R(0,6)],k:1,t:R(1,1.4)}; sp.userData.t*=sp.userData.esc;
+      sp.scale.set(1.3,1.3,1);
+      const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:brillo,color:{rosa:0xff3366,gerbera:0xffa23a,lirio:0xff7ac0}[tipo],transparent:true,opacity:.4,depthWrite:false,blending:THREE.AdditiveBlending}));
+      halo.scale.set(2.1,2.1,1); sp.add(halo); sp.userData.halo=halo;
+      scene.add(sp); flores.push(sp);
     });
   });
-  if(typeof pista!=='undefined'){pista.style.opacity=1; pista.textContent='✿ Toca las flores: cada una guarda una frase ✿';}
+  if(typeof pista!=='undefined'){pista.style.opacity=1; pista.textContent='♡ Cada flor guarda algo que quiero decirte. Tócalas ♡';}
 }
 function flotar(t){
   for(let n=flores.length-1;n>=0;n--){
     const f=flores[n], d=f.userData;
     f.position.set(d.c.x+Math.sin(t*d.w[0]+d.ph[0])*d.A, d.c.y+Math.sin(t*d.w[1]+d.ph[1])*d.A*.6, d.c.z+Math.cos(t*d.w[2]+d.ph[2])*d.A);
-    const dc=f.position.distanceTo(cam.position), sc=Math.min(Math.max(2.3*d.t,.05*dc),.12*dc);
+    const dc=f.position.distanceTo(cam.position), sc=innerWidth<innerHeight?Math.min(Math.max(2.6*d.t,.08*dc),.17*dc):Math.min(Math.max(2.3*d.t,.05*dc),.12*dc);
+    f.material.rotation=d.r0+Math.sin(t*.5+d.ph[0])*.25;
     if(d.muriendo){
-      d.fade-=.025; f.material.opacity=Math.max(0,d.fade);
+      d.fade-=.025; f.material.opacity=Math.max(0,d.fade); d.halo.material.opacity=.9*Math.max(0,d.fade);
       f.scale.setScalar(sc*(1.6+(1-d.fade)*.8));
       if(d.fade<=0){scene.remove(f); flores.splice(n,1);}
-    }else{ d.k+=(1-d.k)*.1; f.scale.setScalar(sc*d.k); }
+    }else{
+      d.k+=(1-d.k)*.1; f.scale.setScalar(sc*d.k*(1+.05*Math.sin(t*2+d.ph[1])));
+      d.halo.material.opacity=.38+.22*Math.sin(t*2+d.ph[2]);
+    }
   }
 }
 const caja=document.getElementById('frase'), pista=document.getElementById('pista'), rayo=new THREE.Raycaster();
@@ -353,28 +537,98 @@ let ocultar=0, ini=[0,0], leidas=0;
 sembrar();
 el.addEventListener('pointerdown',e=>ini=[e.clientX,e.clientY]);
 el.addEventListener('click',e=>{
-  if(Math.hypot(e.clientX-ini[0],e.clientY-ini[1])>6) return;
-  rayo.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1)),cam);
-  const h=rayo.intersectObjects(flores.filter(f=>!f.userData.muriendo))[0];
-  clearTimeout(ocultar);
-  if(!h){(caja.classList.remove('on'),document.body.classList.remove('fon'));return;}
-  const d=h.object.userData;
+  if(Math.hypot(e.clientX-ini[0],e.clientY-ini[1])>8) return;
+  // selección por pantalla, con zona de toque generosa para el dedo
+  const tf=Math.tan(cam.fov*Math.PI/360); let mejor=null, mejorD=1e9;
+  for(const f of flores){
+    if(f.userData.muriendo) continue;
+    const w=f.position.clone().project(cam); if(w.z>1) continue;
+    const sx=(w.x+1)/2*innerWidth, sy=(1-w.y)/2*innerHeight;
+    const dc=f.position.distanceTo(cam.position), rad=(f.scale.x/2)/(dc*tf)*innerHeight/2;
+    const lim=Math.max(40,rad*1.3), dd=Math.hypot(sx-e.clientX,sy-e.clientY)/lim;
+    if(dd<1 && dd<mejorD){mejorD=dd; mejor=f;}
+  }
+  if(!mejor) return;
+  const d=mejor.userData; clearTimeout(ocultar);
   caja.textContent=d.frase; caja.classList.add('on'); document.body.classList.add('fon');
-  d.muriendo=true; leidas++;
+  d.muriendo=true; leidas++; estallar(mejor.position);
   const quedan=flores.filter(f=>!f.userData.muriendo).length;
-  pista.textContent=quedan?'♥ Quedan '+quedan+' flores por descubrir':'♥ Descubriste todas las frases';
-  ocultar=setTimeout(()=>(caja.classList.remove('on'),document.body.classList.remove('fon')),6000);
+  pista.textContent=quedan?'♡ Te faltan '+quedan+' flores por abrir ♡':'♡ Abriste todas mis flores ♡';
+  ocultar=setTimeout(cerrar,9000);
 });
+function cerrar(){caja.classList.remove('on');document.body.classList.remove('fon');}
+caja.onclick=()=>{clearTimeout(ocultar);cerrar();};
+
+
+// ===== Efectos románticos =====
+function lienzo(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);return new THREE.CanvasTexture(c);}
+const aditivo=(map,color,op)=>new THREE.SpriteMaterial({map,color,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending});
+// estrellas lejanas
+{const p=[]; for(let i=0;i<2500;i++){const r=500+500*Math.random(), a=R(0,6.283), el=Math.asin(R(-1,1)); p.push(r*Math.cos(el)*Math.cos(a), r*Math.sin(el), r*Math.cos(el)*Math.sin(a));}
+ const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));
+ scene.add(new THREE.Points(g,new THREE.PointsMaterial({map:brillo,color:0xffe6f2,size:6,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})));}
+// pétalos que caen con el viento
+const texPetalo=lienzo(64,96,g=>{g.translate(32,48); const gr=g.createLinearGradient(0,-44,0,44); gr.addColorStop(0,'#ffa3c6'); gr.addColorStop(1,'#d81b60'); g.fillStyle=gr;
+  g.beginPath(); g.moveTo(0,44); g.bezierCurveTo(34,24,30,-30,0,-44); g.bezierCurveTo(-30,-30,-34,24,0,44); g.fill();
+  g.strokeStyle='rgba(255,255,255,.35)'; g.beginPath(); g.moveTo(0,36); g.lineTo(0,-30); g.stroke();});
+const petalos=[];
+for(let i=0;i<70;i++){
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:texPetalo,transparent:true,opacity:.9,depthWrite:false,color:i%3?0xffffff:0xffc0d8}));
+  sp.userData={x:R(-70,70),y:R(-50,70),z:R(-70,70),v:R(.8,2),f:R(0,6),s:R(2,4.5),g:R(-1,1)}; scene.add(sp); petalos.push(sp);
+}
+function caerPetalos(t,dt){for(const p of petalos){const d=p.userData; d.y-=d.v*dt*2; if(d.y<-55) d.y=70;
+  p.position.set(d.x+Math.sin(t*.6+d.f)*5,d.y,d.z+Math.cos(t*.5+d.f)*5); p.material.rotation+=d.g*dt*1.2;
+  const dc=p.position.distanceTo(cam.position), sz=Math.min(d.s,.05*dc);
+  p.scale.set(sz*.6,sz,1); p.material.opacity=.9*Math.min(1,Math.max(0,(dc-8)/14));}}
+// luciérnagas doradas
+const NL=260, lp=new Float32Array(NL*3), lv=[];
+for(let i=0;i<NL;i++){lp[i*3]=R(-45,45); lp[i*3+1]=R(-35,50); lp[i*3+2]=R(-45,45); lv.push(R(.5,2),R(0,6));}
+const lg=new THREE.BufferGeometry(), latp=new THREE.BufferAttribute(lp,3); lg.setAttribute('position',latp);
+const luci=new THREE.Points(lg,new THREE.PointsMaterial({map:brillo,color:0xffe08a,size:1.8,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})); luci.frustumCulled=false; scene.add(luci);
+function luciernagas(t,dt){for(let i=0;i<NL;i++){lp[i*3+1]+=lv[i*2]*dt; lp[i*3]+=Math.sin(t*.7+lv[i*2+1])*dt*1.5; if(lp[i*3+1]>55) lp[i*3+1]=-35;}
+  latp.needsUpdate=true; luci.material.opacity=.7+.3*Math.sin(t*3);}
+// estrellas fugaces
+const fugaz=new THREE.Sprite(aditivo(lienzo(256,16,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,0); gr.addColorStop(0,'rgba(255,255,255,0)'); gr.addColorStop(1,'rgba(255,255,255,1)'); g.fillStyle=gr; g.fillRect(0,h/2-2,w,4);}),0xffd6e8,0));
+fugaz.scale.set(30,1.6,1); scene.add(fugaz);
+const fz={on:false,t:0,sig:6,x:0,y:0,a:0};
+function estrellaFugaz(t,dt){
+  if(!fz.on){ if(t>fz.sig){fz.on=true; fz.t=0; fz.a=Math.random()<.5?-R(.3,.7):Math.PI+R(.3,.7); fz.x=R(-40,30); fz.y=R(15,40);} return; }
+  fz.t+=dt; const k=fz.t/1.1;
+  if(k>=1){fz.on=false; fz.sig=t+R(5,10); fugaz.material.opacity=0; return;}
+  const fw=cam.getWorldDirection(V(0,0,0)), rg=V(0,0,0).setFromMatrixColumn(cam.matrixWorld,0), up=V(0,0,0).setFromMatrixColumn(cam.matrixWorld,1);
+  fugaz.position.copy(cam.position).addScaledVector(fw,90).addScaledVector(rg,fz.x+Math.cos(fz.a)*k*70).addScaledVector(up,fz.y+Math.sin(fz.a)*k*70);
+  fugaz.material.rotation=fz.a; fugaz.material.opacity=Math.sin(k*Math.PI)*.9;
+}
+// lluvia de corazones al abrir una flor
+const texCoraz=new THREE.CanvasTexture(cz), rafagas=[];
+function estallar(pos){
+  const dc=pos.distanceTo(cam.position);
+  for(let i=0;i<20;i++){
+    const sp=new THREE.Sprite(aditivo(texCoraz,[0xff6fa5,0xff3d7f,0xffc4dc,0xff8fb8][i%4],1));
+    sp.position.copy(pos); const s=dc*R(.02,.045); sp.scale.set(s,s,1);
+    sp.userData={v:V(R(-1,1),R(-.3,1),R(-1,1)).normalize().multiplyScalar(dc*R(.12,.3)),vida:1.8};
+    scene.add(sp); rafagas.push(sp);
+  }
+}
+function rafaga(dt){
+  for(let i=rafagas.length-1;i>=0;i--){const p=rafagas[i], d=p.userData;
+    d.vida-=dt; p.position.addScaledVector(d.v,dt); d.v.y+=dt*1.5; d.v.multiplyScalar(.985); p.material.opacity=Math.max(0,d.vida/1.8);
+    if(d.vida<=0){scene.remove(p); rafagas.splice(i,1);}}
+}
+let ultimoF=performance.now();
 (function anima(){
   requestAnimationFrame(anima);
   const t=(performance.now()-t0)/1000;
   uni.t.value=t; flotar(t);
-
+  const ahora=performance.now(), dt=Math.min(.05,(ahora-ultimoF)/1000); ultimoF=ahora;
+  caerPetalos(t,dt); luciernagas(t,dt); estrellaFugaz(t,dt); rafaga(dt);
+  polvo.material.size=1.5*(1+.15*Math.sin(t*1.7));
+  // los idiomas pasan uno por uno
   const p=pares[Math.floor(t/1.3)%pares.length];
   if(ver.dataset.i!==p[0]){ver.dataset.i=p[0];ver.firstChild.textContent=p[1];ver.lastChild.textContent=p[0];}
   polvo.rotation.y=t*.03; polvo.position.y=Math.sin(t*.3)*.3;
   aura.material.opacity=Math.min(1,t/7)*(.22+.1*uni.abre.value);
-
+  // ciclo de 8 s: abre y cierra
   uni.abre.value=quieta?abreFijo:(t<7?0:.5-.5*Math.cos((t-7)*Math.PI/5));
   if(libre){
     const r=dist*Math.sin(ph);
@@ -395,12 +649,30 @@ el.addEventListener('click',e=>{
   document.getElementById('cita').style.opacity=flores.length===0?1:0;
   renderer.render(scene,cam);
 })();
-
+// Los navegadores solo permiten sonido después de un toque
 const mus=document.getElementById('mus'), son=document.getElementById('son');
-const rotulo=()=>son.textContent=mus.paused?'♪ Música':'❚❚ Música';
+const rotulo=()=>son.firstChild.textContent=mus.paused?'♪':'❚❚';
 mus.onplay=mus.onpause=rotulo;
-son.onclick=()=>mus.paused?mus.play().catch(()=>son.textContent='Falta cancion.mp3'):mus.pause();
+let actual=0, fallos=0;
+function siguiente(){actual=(actual+1)%canciones.length; mus.src=canciones[actual]; mus.play().catch(()=>{});}
+mus.onended=siguiente;
+mus.onplaying=()=>fallos=0;
+mus.onerror=()=>{if(++fallos<canciones.length) siguiente();};
+// Menú para elegir la canción
+const menu=document.getElementById('menu');
+const opciones=canciones.map((archivo,i)=>{
+  const b=document.createElement('button');
+  b.textContent='♪ '+(titulos[i]||archivo.replace(/(\.mp3)+$/i,''));
+  b.onclick=()=>{actual=i; fallos=0; mus.src=archivo; mus.play().catch(()=>{}); menu.classList.remove('on');};
+  menu.appendChild(b); return b;
+});
+const marcar=()=>opciones.forEach((b,i)=>b.classList.toggle('activa',i===actual));
+mus.addEventListener('loadstart',marcar); marcar();
+document.getElementById('lista').onclick=()=>menu.classList.toggle('on');
+son.onclick=()=>mus.paused?mus.play().catch(()=>son.lastChild.textContent='Sin canción'):mus.pause();
 addEventListener('pointerdown',e=>{if(e.target!==son) mus.play().catch(()=>{})},{once:true});
+}
+setTimeout(iniciar,80);
 </script>
 </body>
 </html>
