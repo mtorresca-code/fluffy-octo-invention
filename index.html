@@ -18,68 +18,65 @@ button{right:14px;bottom:14px;background:none;border:1px solid #864;color:#fbd;b
 #ver small{font:12px system-ui;color:#8fd8b4}
 #pausa{left:14px;right:auto}
 #son{top:14px;bottom:auto}
+#lista{top:94px;right:14px;bottom:auto}
+#panel{top:168px;right:12px;width:min(78vw,270px);box-sizing:border-box;padding:10px;background:rgba(32,10,16,.92);border:1px solid #c9647e88;border-radius:18px;box-shadow:0 0 26px #c9647e44;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .35s,transform .35s;z-index:6}
+#panel.on{opacity:1;transform:none;pointer-events:auto}
+#panel h4{margin:2px 6px 6px;font:600 22px 'Dancing Script',cursive;color:#f3b8c4}
+#panel button{position:static;display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:8px 8px;color:#fff1e6;font:500 21px 'Dancing Script',Georgia,cursive}
+#panel button.sona{background:#c9647e33;color:#ffd9de}
+#panel button.falta{opacity:.4}
+#panel small{display:block;margin:6px 6px 2px;font:12px system-ui;color:#c9a0a8}
 #frase{bottom:150px;left:50%;z-index:5;width:min(80%,360px);box-sizing:border-box;padding:18px 22px;transform:translateX(-50%) scale(.9);background:rgba(30,8,24,.85);border:1px solid #ff8fb8;border-radius:18px;text-align:center;font:italic 20px/1.4 Georgia,serif;color:#ffe3ee;box-shadow:0 0 30px #ff4f9455;opacity:0;pointer-events:none;transition:opacity .5s,transform .5s}
 #frase.on{pointer-events:auto;opacity:1;transform:translateX(-50%) scale(1)}
 body.fon #cita{opacity:0!important}
 #pista{top:12px;width:68%;left:16%;text-align:center;pointer-events:none;transition:opacity 1s}
-#intro{top:0;left:0;width:100%;height:100%;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 18% 28%,#6b1450bb 0,transparent 42%),radial-gradient(circle at 82% 72%,#3b1272bb 0,transparent 45%),radial-gradient(circle at 50% 50%,#2a0b24 0,#12041a 60%,#030105 100%);background-size:140% 140%,140% 140%,100% 100%;animation:aurora 14s ease-in-out infinite alternate;transition:opacity 1.8s}
+#intro{top:0;left:0;width:100%;height:100%;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 18% 28%,#5a1a2699 0,transparent 42%),radial-gradient(circle at 82% 72%,#4a2418aa 0,transparent 45%),radial-gradient(circle at 50% 50%,#2a0e14 0,#16070b 60%,#070304 100%);background-size:140% 140%,140% 140%,100% 100%;animation:aurora 14s ease-in-out infinite alternate;transition:opacity 1.8s}
 @keyframes aurora{from{background-position:0% 0%,100% 100%,0 0}to{background-position:100% 100%,0% 0%,0 0}}
 #intro.fuera{opacity:0;pointer-events:none}
 #forma{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
 #intro.formando>*:not(canvas){opacity:0!important;pointer-events:none;transition:opacity .8s}
 #fondo{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-#trazo{position:absolute;z-index:-1;left:50%;top:48%;width:min(88vw,520px);transform:translate(-50%,-50%);overflow:visible;filter:drop-shadow(0 0 7px #ff4f94) drop-shadow(0 0 22px #ff4f9488);opacity:.55;pointer-events:none}
+#trazo{position:absolute;z-index:-1;left:50%;top:48%;width:min(88vw,520px);transform:translate(-50%,-50%);overflow:visible;filter:drop-shadow(0 0 6px #e0708a99) drop-shadow(0 0 18px #e0708a55);opacity:.6;pointer-events:none}
 #trazoPath{stroke-dasharray:1;stroke-dashoffset:1;animation:dibuja 6s ease-in-out .4s forwards,late 1.6s ease-in-out 6.4s infinite;transform-origin:50% 50%;transform-box:fill-box}
 @keyframes dibuja{to{stroke-dashoffset:0}}
 @keyframes late{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-#titulo{position:static;font:600 clamp(56px,16vw,92px)/1 'Dancing Script',Georgia,cursive;margin-bottom:10px;background:linear-gradient(100deg,#ffb3d1 20%,#fff 45%,#ff6fa5 60%,#ffb3d1 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px #ff4f94aa);animation:brilla 4s linear infinite,sube 2s ease-out both}
+#titulo{position:static;font:600 clamp(56px,16vw,92px)/1 'Dancing Script',Georgia,cursive;margin-bottom:10px;background:linear-gradient(100deg,#f3b8c4 20%,#fff4e6 45%,#e8a9a0 60%,#f3b8c4 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px #d9778e88);animation:brilla 4s linear infinite,sube 2s ease-out both}
 @keyframes brilla{to{background-position:-250% 0}}
 @keyframes sube{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:none}}
-#intro::after{content:'';position:absolute;inset:14px;border:1px solid rgba(255,143,184,.35);border-radius:24px;box-shadow:inset 0 0 40px rgba(255,79,148,.22),0 0 24px rgba(255,79,148,.2);pointer-events:none;transition:opacity .8s}
-#intro.formando::after{opacity:0}
 .pal{display:inline-block;white-space:nowrap}
 .letra{display:inline-block;opacity:0;transform:translateY(14px);filter:blur(7px);animation:letra .9s ease-out forwards}
 @keyframes letra{to{opacity:1;transform:none;filter:none}}
-#linea{position:static;min-height:120px;width:86%;max-width:560px;text-align:center;font:600 33px/1.35 'Dancing Script',Georgia,serif;color:#ffe3ee;text-shadow:0 0 18px #ff4f94aa;opacity:0;transition:opacity 1.1s}
+#linea{position:static;min-height:120px;width:86%;max-width:560px;text-align:center;font:600 33px/1.35 'Dancing Script',Georgia,serif;color:#fff1e6;text-shadow:0 0 16px #c9647e88;opacity:0;transition:opacity 1.1s}
 #linea.on{opacity:1}
-#puntos{position:static;display:flex;gap:10px;margin-top:14px;color:#ff8fb8;font-size:15px}
+#puntos{position:static;display:flex;gap:10px;margin-top:14px;color:#a8697a;font-size:15px}
 #puntos span{transition:color .6s,transform .6s}
-#puntos span.on{color:#ff2f7f;transform:scale(1.3);text-shadow:0 0 10px #ff4f94}
+#puntos span.on{color:#f0a3b4;transform:scale(1.3);text-shadow:0 0 10px #e0708a}
 .cor{background:none;border:0;border-radius:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:1px;color:#ffd3e2;font:12px 'Dancing Script',cursive;text-shadow:0 0 6px #000}
 .cor i{width:56px;height:51px;display:grid;place-items:center;padding-bottom:5px;box-sizing:border-box;font-style:normal;font-size:19px;color:#fff;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 29'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ff7aae'/%3E%3Cstop offset='1' stop-color='%23c2185b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M16 28.5C-6 12 6-4 16 6.5 26-4 38 12 16 28.5z'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 8px #ff4f94);transition:transform .2s}
 .cor:active i{transform:scale(.88)}
 .cor small{font-size:15px}
-#entrar{position:static;margin-top:26px;opacity:0;pointer-events:none;transition:opacity 1.4s;width:138px;height:126px;border:0;padding:0 0 16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 29'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ff7aae'/%3E%3Cstop offset='1' stop-color='%23c2185b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M16 28.5C-6 12 6-4 16 6.5 26-4 38 12 16 28.5z'/%3E%3C/svg%3E") center/contain no-repeat;color:#fff;font:600 25px 'Dancing Script',cursive;text-shadow:0 0 8px #7a0b3d;filter:drop-shadow(0 0 18px #ff4f94);animation:lat 1.6s infinite}
+#entrar{position:static;margin-top:26px;opacity:0;pointer-events:none;transition:opacity 1.4s;width:138px;height:126px;border:0;padding:0 0 16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 29'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f4a7b8'/%3E%3Cstop offset='1' stop-color='%23a93b5a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M16 28.5C-6 12 6-4 16 6.5 26-4 38 12 16 28.5z'/%3E%3C/svg%3E") center/contain no-repeat;color:#fff;font:600 25px 'Dancing Script',cursive;text-shadow:0 0 8px #5a1226;filter:drop-shadow(0 0 16px #e0708a99);animation:lat 1.6s infinite}
 #entrar.on{opacity:1;pointer-events:auto}
 #pista{font:500 22px/1.2 'Dancing Script',Georgia,cursive;color:#ffc4dc;text-shadow:0 0 12px #ff4f94;animation:suave 3s ease-in-out infinite}
 @keyframes suave{0%,100%{opacity:.75}50%{opacity:1}}
-#lista{top:90px;bottom:auto}
-#menu{top:165px;right:14px;z-index:6;display:none;flex-direction:column;gap:6px;width:min(70vw,260px);max-height:50vh;overflow:auto;padding:10px;background:rgba(30,8,24,.92);border:1px solid #ff8fb8;border-radius:16px}
-#menu.on{display:flex}
-#menu button{position:static;flex:none;text-align:left;color:#ffe3ee;overflow-wrap:anywhere}
-#menu button.activa{background:#c2185b;border-color:#ff8fb8}
 </style>
 </head>
 <body>
-<div id="intro"><canvas id="fondo"></canvas><canvas id="forma"></canvas><svg id="trazo" viewBox="0 0 100 90" aria-hidden="true"><defs><linearGradient id="gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb3d1"/><stop offset="1" stop-color="#ff2f7a"/></linearGradient></defs><path id="trazoPath" d="M50 84C-18 38 14 -6 50 24 86 -6 118 38 50 84z" fill="none" stroke="url(#gt)" stroke-width="1.4" stroke-linecap="round" pathLength="1"/></svg><div id="titulo">Para ti</div><div id="linea"></div><div id="puntos"></div><button id="entrar" class="gran">Entrar</button></div>
+<div id="intro"><canvas id="fondo"></canvas><canvas id="forma"></canvas><svg id="trazo" viewBox="0 0 100 90" aria-hidden="true"><defs><linearGradient id="gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d3b0"/><stop offset="1" stop-color="#e0708a"/></linearGradient></defs><path id="trazoPath" d="M50 84C-18 38 14 -6 50 24 86 -6 118 38 50 84z" fill="none" stroke="url(#gt)" stroke-width="1.4" stroke-linecap="round" pathLength="1"/></svg><div id="titulo">Para ti</div><div id="linea"></div><div id="puntos"></div><button id="entrar" class="gran">Entrar</button></div>
 <div id="hud"><b id="n">0</b>veces te amo</div>
 <div id="ver"><strong></strong><br><small></small></div>
 <div id="frase"></div>
 <div id="pista">♡ Cada flor guarda algo que quiero decirte. Tócalas ♡</div>
 <div id="cita">Te amo 3 millones, preciosa.<br>No tenemos caminos separados porque tú eres mi camino<br>y siempre vas a ser mi camino. ♥</div>
 <button id="pausa" class="cor"><i>❚❚</i><small>Detener</small></button>
-<audio id="mus" src="" preload="auto"></audio>
+<audio id="mus" src="cancion.mp3.mp3" preload="auto"></audio>
 <button id="son" class="cor"><i>♪</i><small>Música</small></button>
+<button id="lista" class="cor"><i>♫</i><small>Canciones</small></button>
+<div id="panel"></div>
 <button id="rep" class="cor"><i>↻</i><small>Repetir</small></button>
-<button id="lista" class="cor"><i>☰</i><small>Canciones</small></button>
-<div id="menu"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-// Introducción: frases que aparecen una a una antes de mostrar la flo
-const canciones=["cancion.mp3.mp3","My girl.mp3","Patadas de ahogado.mp3","AquelNapp.mp3","Sabes una cosa.mp3"];
-document.getElementById("mus").src=canciones[0];
-// Nombres que se ven en el menú, en el mismo orden que los archivos
-const titulos=["","My girl","Patadas de ahogado","AquelNapp","Sabes una cosa"];
+// Introducción: frases que aparecen una a una antes de mostrar la flor
 const guion=['Hay historias que no terminan, solo se quedan esperando.','Quise decirte algo, pero las palabras no me alcanzaron.','Así que escribí “te amo” en más de cien idiomas…','…y las convertí en una flor.','Dentro de ella hay flores que guardan lo que siento.','Tómate tu tiempo. Esto es solo para ti.'];
 const introEl=document.getElementById('intro'), lineaEl=document.getElementById('linea'), entrarBt=document.getElementById('entrar');
 let paso=0, enIntro=true;
@@ -88,7 +85,7 @@ guion.forEach(()=>{const p=document.createElement('span'); p.textContent='♥'; 
 // fondo de corazones que suben
 const cf=document.getElementById('fondo'), cc=cf.getContext('2d');
 const ajusta=()=>{cf.width=innerWidth; cf.height=innerHeight;}; ajusta(); addEventListener('resize',ajusta);
-const lluvia=Array.from({length:80},()=>({x:Math.random(),y:Math.random(),s:5+Math.random()*15,v:.012+Math.random()*.045,f:Math.random()*6,h:318+Math.random()*40,a:.25+Math.random()*.55}));
+const lluvia=Array.from({length:80},()=>({x:Math.random(),y:Math.random(),s:5+Math.random()*15,v:.012+Math.random()*.045,f:Math.random()*6,h:(335+Math.random()*40)%360,a:.25+Math.random()*.5}));
 function pintaCorazon(c,x,y,s){c.beginPath();c.moveTo(x,y+s*.9);c.bezierCurveTo(x+s*1.5,y-s*.1,x+s*.9,y-s*1.1,x,y-s*.4);c.bezierCurveTo(x-s*.9,y-s*1.1,x-s*1.5,y-s*.1,x,y+s*.9);c.fill();}
 const brillitos=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),f:Math.random()*6,s:1.5+Math.random()*3.5}));
 let antes=performance.now();
@@ -99,14 +96,14 @@ let antes=performance.now();
   cc.clearRect(0,0,cf.width,cf.height);
   for(const b of brillitos){
     const a=Math.max(0,Math.sin(T*1.8+b.f)); if(a<.05) continue;
-    cc.shadowBlur=0; cc.strokeStyle='rgba(255,230,242,'+a*.9+')'; cc.lineWidth=1;
+    cc.shadowBlur=0; cc.strokeStyle='rgba(255,240,215,'+a*.85+')'; cc.lineWidth=1;
     const bx=b.x*cf.width, by=b.y*cf.height, r=b.s*(1+a);
     cc.beginPath(); cc.moveTo(bx-r,by); cc.lineTo(bx+r,by); cc.moveTo(bx,by-r); cc.lineTo(bx,by+r); cc.stroke();
   }
   for(const q of lluvia){
     q.y-=q.v*dt*6; if(q.y<-.06){q.y=1.06;q.x=Math.random();}
     const px=(q.x+Math.sin(T*.6+q.f)*.012)*cf.width, py=q.y*cf.height;
-    const col='hsla('+q.h+',90%,66%,'+(q.a*(.65+.35*Math.sin(T*2+q.f)))+')';
+    const col='hsla('+q.h+',68%,76%,'+(q.a*(.65+.35*Math.sin(T*2+q.f)))+')';
     cc.fillStyle=col; cc.shadowColor=col; cc.shadowBlur=14; pintaCorazon(cc,px,py,q.s);
   }
 })(antes);
@@ -129,9 +126,9 @@ function formacion(){
   const cv=document.getElementById('forma'), g=cv.getContext('2d');
   cv.width=innerWidth; cv.height=innerHeight;
   const W=cv.width, H=cv.height, cx=W/2, cy=H*.47, esc=Math.min(W,H)*.36, grande=Math.max(W,H);
-  const sp=['#ff3d7f','#ff6fa5','#ffb3d1','#ffffff'].map(c=>{
+  const sp=['#d9577a','#ee93a8','#f8cdd0','#fff4e6'].map(c=>{
     const o=document.createElement('canvas'); o.width=o.height=48; const q=o.getContext('2d');
-    q.translate(24,24); q.shadowColor=c; q.shadowBlur=9; q.fillStyle=c; q.beginPath(); q.moveTo(0,10);
+    q.translate(24,24); q.shadowColor=c; q.shadowBlur=7; q.fillStyle=c; q.beginPath(); q.moveTo(0,10);
     q.bezierCurveTo(16,-1,10,-14,0,-6); q.bezierCurveTo(-10,-14,-16,-1,0,10); q.fill(); return o;
   });
   const corazon=th=>[Math.pow(Math.sin(th),3)*16/17, -(13*Math.cos(th)-5*Math.cos(2*th)-2*Math.cos(3*th)-Math.cos(4*th))/17-.147];
@@ -159,7 +156,7 @@ function formacion(){
     let brillo=lim((T-1.5)/2)*(.42+.2*latido)+lim((T-(TF-.8))/.8)*.55;
     if(tf>0) brillo*=1-lim(tf/1.2);
     if(brillo>0){const r=esc*1.7, gr=g.createRadialGradient(cx,cy,0,cx,cy,r);
-      gr.addColorStop(0,'rgba(255,60,130,0)'); gr.addColorStop(.38,'rgba(255,60,130,'+brillo*.5+')'); gr.addColorStop(1,'rgba(255,60,130,0)');
+      gr.addColorStop(0,'rgba(222,110,135,0)'); gr.addColorStop(.38,'rgba(222,110,135,'+brillo*.45+')'); gr.addColorStop(1,'rgba(222,110,135,0)');
       g.fillStyle=gr; g.fillRect(-20,-20,W+40,H+40);}
     for(const p of pts){
       const aparece=lim((T-p.ta)/.5);
@@ -191,8 +188,8 @@ function formacion(){
     g.globalAlpha=1;
     if(tf>0){
       const q=lim(tf/1.5), fl=Math.exp(-tf*4.5);
-      if(fl>.02){g.fillStyle='rgba(255,205,230,'+Math.min(.85,fl)+')'; g.fillRect(-20,-20,W+40,H+40);}
-      g.strokeStyle='rgba(255,150,200,'+(1-q)*.9+')'; g.lineWidth=2+8*(1-q); g.shadowColor='#ff4f94'; g.shadowBlur=24;
+      if(fl>.02){g.fillStyle='rgba(255,236,214,'+Math.min(.85,fl)+')'; g.fillRect(-20,-20,W+40,H+40);}
+      g.strokeStyle='rgba(246,190,170,'+(1-q)*.9+')'; g.lineWidth=2+8*(1-q); g.shadowColor='#e0708a'; g.shadowBlur=22;
       g.beginPath(); g.arc(cx,cy,(1-Math.pow(1-q,3))*grande*.95,0,6.283); g.stroke(); g.shadowBlur=0;
     }
     if(tf>.3 && !lanzado){lanzado=true; introEl.classList.add('fuera'); if(window.__entrar) window.__entrar(); setTimeout(()=>introEl.remove(),2200);}
@@ -491,7 +488,7 @@ function dibujar(tipo){
     x.beginPath(); x.moveTo(-6,0); x.lineTo(6,0); x.moveTo(0,-6); x.lineTo(0,6); x.stroke(); x.restore();}
   const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t;
 }
-const frasesFlor={"rosa": ["Todavía me acuerdo de cómo se sentía tu piel cuando me abrazabas.", "Te extraño en cada beso que no he podido darte.", "Aún me tiembla el alma cuando recuerdo tus labios.", "Quiero volver a perderme en tu mirada.", "Mi corazón sigue buscando tu abrazo cada noche.", "Hay noches en que el silencio huele a ti.", "Me encantaría una noche más a tu lado, hablando hasta que amanezca.", "Me haces falta en todas las formas en que se puede extrañar a alguien.", "Tu voz sigue siendo mi canción favorita.", "Todavía te pienso al despertar y al dormir.", "Quiero volver a ser el motivo de tu sonrisa.", "Extraño tus manos entrelazadas con las mías.", "Nadie me hizo sentir lo que sentí contigo.", "Tu recuerdo me enciende y me abraza al mismo tiempo.", "Quiero besarte despacio, como si el tiempo nunca se hubiera ido.", "Mi piel no olvida lo que tus caricias le enseñaron.", "Te sigo deseando con el mismo corazón de la primera vez.", "Si tu mirada me encuentra de nuevo, me vuelvo a enamorar.", "Quiero despertar contigo y quedarme en esa mañana para siempre.", "Eres el deseo que ningún tiempo ha logrado apagar.", "Cada vez que escucho tu nombre, el corazón me late más fuerte.", "Mi mejor lugar sigue siendo el hueco de tu abrazo.", "Aún guardo tu perfume en mis recuerdos favoritos.", "Quiero volver a escuchar tu risa pegada a mi oído.", "Mi corazón te escoge, aun cuando la vida nos separó.", "Nada me hace sentir tan vivo como imaginarte cerca.", "Cierro los ojos y todavía te siento conmigo.", "Volvería a empezar contigo desde el primer beso.", "Eres mi tentación más bonita y mi mejor recuerdo.", "Te deseo con el alma y con todo lo que soy.", "Me hace falta tu piel, tu risa y tu forma de mirarme.", "Quiero tenerte cerca, sin prisas, sin miedo y sin adioses.", "Todavía me desarmas con una sola sonrisa.", "Mi amor por ti sigue ardiendo, aunque nadie lo vea."], "gerbera": ["Sigo enamorado de la forma en que me hacías reír.", "Tu sonrisa sigue siendo mi flor favorita.", "Todavía sonrío cuando recuerdo nuestros mejores días.", "Fuiste, eres y serás la casualidad más linda de mi vida.", "Aprendí a quererte hasta en los detalles más pequeños.", "Nunca dejé de guardar tus recuerdos como un tesoro.", "Cada canción que suena me trae de vuelta tu nombre.", "Quiero volver a ser parte de tus días buenos.", "Eres la alegría que mi vida no ha podido reemplazar.", "Me enamoré de ti otra vez, sin darme cuenta de que nunca había dejado de hacerlo.", "Tu risa sigue siendo el sonido más bonito que conozco.", "Si te veo reír otra vez, ya habré ganado el día.", "Contigo hasta lo simple se volvía una fiesta.", "Echo de menos nuestros planes pequeños y nuestras tardes sin prisa.", "Mi corazón aprendió a latir a tu ritmo.", "No sé qué tiene tu mirada, pero siempre me hace volver a casa.", "Hay días que se sienten incompletos sin tu mensaje.", "Ojalá pudieras ver lo mucho que sonrío cuando pienso en ti.", "Contigo conocí lo que es sentirse en casa.", "Me enseñaste a ver el mundo con más color.", "Aún me hacen sonreír las cosas que solo tú entendías.", "Quiero volver a escucharte decir mi nombre con cariño.", "Eres mi recuerdo favorito y mi deseo más bonito.", "Si el amor tiene color, el mío todavía tiene el tuyo.", "Daría lo que fuera por volver a ver tu sonrisa de frente.", "Todo lo bonito que pasó contigo sigue vivo en mí.", "Cada flor me recuerda lo bonita que eres.", "Sigo guardando un lugar para ti en mi mejor canción.", "Quiero volver a escribir contigo nuestra mejor historia.", "Los días contigo siempre fueron mis días favoritos.", "Aunque pase el tiempo, tu recuerdo florece igual.", "Gracias por cada instante bonito que me regalaste.", "Mi alegría todavía tiene tu nombre."], "lirio": ["Si me das otra oportunidad, te cuidaría como mereces.", "Quiero ser mejor para ti, y también para mí.", "Aprendí a valorar lo que teníamos, y quiero demostrártelo.", "Prometo escucharte más, abrazarte más y quererte mejor.", "Mi corazón aprendió la lección y todavía te elige.", "Quiero volver a ser tu refugio.", "Si el destino quiere, nuestros caminos se vuelven a encontrar.", "Te amo con calma, con paciencia y sin condiciones.", "Quiero ganarme de nuevo tu confianza, paso a paso.", "Hay personas que son hogar, y tú sigues siendo el mío.", "No tengo prisa, solo la esperanza de volver a tu lado.", "Mi amor por ti no se acabó, solo aprendió a esperar.", "Si me dejas, quiero volver a empezar contigo desde cero.", "Tú y yo no tenemos caminos separados, tú eres mi camino.", "Te elijo hoy, mañana y todas las veces que la vida me deje.", "Ojalá algún día me mires otra vez con ese cariño de antes.", "Quiero ser el capítulo que decidas volver a leer.", "Por ti sería mejor cada día.", "Entendí que amar también es cuidar, esperar y quedarse.", "Tu felicidad me importa más que mi orgullo.", "Aunque cambien las estaciones, mi amor por ti florece igual.", "Si el universo se repitiera, te escogería de nuevo.", "Quiero envejecer contigo y seguir eligiéndote cada día.", "Lo mejor de mi vida sigue siendo haberte conocido.", "Te prometo un amor más maduro, más sincero y más tuyo.", "Mi corazón te reconoció antes de que yo supiera tu nombre.", "Me quedo con la esperanza de volver a abrazarte.", "Eres el amor que quiero cuidar toda la vida.", "Si algún día me perdonas, empezaremos el mejor capítulo de nuestra historia.", "Mi amor por ti es el idioma que todos los idiomas entienden.", "Te amo más allá de las palabras, los idiomas y los años.", "Tu nombre sigue siendo mi palabra favorita en cualquier idioma.", "Quiero volver a ser tuyo, y que tú seas mía, sin miedos."]};
+const frasesFlor={"rosa": ["Te extraño demasiado mi blanquita y no hay hora del día en que no te piense", "Recuerdo cada centímetro de tu carita y la dibujo con los ojos cerrados", "Me hace hace mucha falta sentir tus abrasitos tan calidos y hermosos", "Daría lo que fuera por sentir otra vez tus labios sobre los míos", "Cierro los ojos y todavía te huelo todavía te siento todavía te amo igual", "Quiero besarte la frente, las mejillas y todo lo que me hace falta de ti", "Mi cuerpo te extraña casi tanto como mi corazón", "Quiero volver a dormir con tu cabeza en mi pecho y tu mano sobre la mia", "Cada noche sueño contigo y anhelo despertar a tu lado", "Me quemo por dentro de tantas ganas de abrazarte y besarte", "Eres lo que siempre yo soñe", "Eres el amor de mi vida y la mujer que más amo", "Quiero perderme en tu cuello, en tu perfume, en tu respiración tranquila", "Aún siento tus caricias en mi piel como si fueran de ayer", "Cuando me mirabas, el mundo se detenía y yo solo quería quedarme ahí", "Mis manos extrañan tu cintura y mis labios extrañan tu nombre", "Hay besos que se olvidan, y los tuyos se quedaron viviendo en mí", "Quiero abrazarte tan fuerte que se acomode cada pedacito de nosotros", "Ojalá pudiera apagar el mundo y quedarme contigo hasta que amanezca", "Te deseo con una ternura que no sabía que existía", "Mi piel sigue guardando el lugar exacto donde tú cabías", "Me tiembla el pulso cada vez que imagino tu mano buscando la mía", "Tengo tantas ganas de ti que hasta el silencio me habla de tus labios", "Quiero despertarte con besitos despacio y ver cómo sonríes sin abrir los ojos", "Nada se compara con la sensación de tenerte entre mis brazos", "Extraño hasta el sonido de tu respiración cuando te quedabas dormida conmigo", "Quiero volver a ser el lugar donde descansas y el abrazo donde te escondes", "Mi corazón se acelera nada más de pensar en tu mirada acercándose a mi boca", "Te llevo en la piel, en los labios y en cada rincón donde aún huele a ti", "Hay noches que solo quiero un abrazo tuyo y que el tiempo se olvide de seguir", "Cada latido mío tiene tu nombre escrito por dentro", "No existe distancia que logre apagar lo que mi cuerpo siente por ti", "Te quiero cerquita de mi, porque tu eres mi hogar", "Eres mi deseo más grande y mi calma más profunda al mismo tiempo"], "gerbera": ["Me sé de memoria cada detalle de tus ojitos y todavía me sorprenden", "Tu voz tiene un tono tan hermoso que lo escucho en mi mente cuando no estás", "Recuerdo la forma en que te brillaban los ojitos cuando nos reíamos", "Tu carita sigue siendo la primera imagen que veo cuando cierro los ojos", "Mi blanquita preciosa no paro de enamorarme de ti todos los días", "Me enamoré de tu risa antes de darme cuenta de que ya no podía vivir sin ella", "Tus mejillas suaves son un lugar al que quiero volver cada día", "Hay un tono especial en tu voz cuando dices mi nombre, y es mi sonido favorito", "Tus pestañas, tus cejitas, tu naricita, todo en ti es un poema que quiero leer de nuevo", "Cada vez que sonreías, mi día entero se arreglaba", "Tus ojitos tienen un brillo que ninguna estrella ha logrado imitar", "Recuerdo cómo se te marcaba la sonrisa y cómo se me detenía el corazón", "Me encanta cómo te sonrojas, cómo te ríes de tus propios chistes, cómo eres tú", "Ojalá pudieras verte como te veo yo, porque eres lo más hermoso que conozco y veo", "Hasta tus silencios me parecen hermosos cuando están cerca de mí", "Tu forma de decir mi nombre le da música a todo lo que soy", "Cada detalle tuyo está guardado en mí como un tesoro que nunca voy a perder", "Me acuerdo de tu risa en las mañanas y de cómo todo se iluminaba con ella", "Tu mirada tierna me hizo creer en cosas que antes ni imaginaba", "Con solo mirarte, sentía que todo en mi vida había encontrado su lugar", "Tus manitos pequeñitas encajaban en las mías como si siempre hubieran sido de ellas", "Me gusta hasta la manera en que frunces el ceño cuando algo te preocupa", "Soy feliz solo con recordar cómo se veía tu carita al despertar", "Eres la mujer más preciosa que mis ojos han visto y que mi corazón ha elegido", "Tu voz tranquila era mi paz y no sabía cuánto la necesitaba hasta que me faltó", "Cada gesto tuyo era una pequeña obra de arte que yo tenía la suerte de ver", "Tus ojitos me miraban con tanta ternura que aún me abrigan en las noches", "Me quedé enamorado de tu forma de caminar, de reír y de mirarme", "Si me dieran a escoger una sola cosa, escogería volver a escucharte reír y decirme ya nada ya ujh", "Tu cabello, tu piel, tu perfume, todo en ti es bello y perfecto", "Tu nombre me suena a toda una vida juntos de la mano", "Hasta lo más pequeño de ti, lo recuerdo con una claridad que me hace sonreír", "Me enamoré de ti entera, con tus moquitos, tus ojitos y tu corazoncito de pollito"], "lirio": ["Eres my girl <3, mi blanquita, mi 24 de diciembre, y siempre lo serás", "El 24 de diciembre dejó de ser una fecha y se convirtió en tu nombre para mí", "Contigo aprendí que querer es quedarse, y yo me quedo contigo en cada pensamiento y en cada momento", "Te amo con todo mi corazón, con todo lo que soy y con todo lo que seré", "Estoy completamente enamorado de ti, y no pienso dejar de estarlo", "Mi amor por ti es tan grande que no cabe en un solo idioma", "Si pudiera escoger de nuevo, te elegiría en cada vida y en cada diciembre", "Quiero ser tu hogar, tu abrazo, tu risa, el amor de tu vida y tu esposo", "Te prometo cuidarte, escucharte y quererte como mereces ser querida", "Mi 24 de diciembre favorito sería uno contigo, abrazados viendo el atardecer en ese hermoso parque", "No importa cuánto tarde, mi corazón sabe esperarte con paciencia y con amor", "Quiero que sepas que no hay un solo día en que mi amor por ti no crezca un mucho más", "Eres la persona con la que quiero compartir mis mañanas, mis miedos y mis sueños", "Aprendí a amarte mucho más de lo que ya te amaba, y como no amarte blanquita mía", "Mi corazón tiene tu nombre desde antes de que yo lo supiera", "Quiero cuidarte las alegrías, abrazarte las tristezas y quedarme siempre a tu lado", "Eres mi razón, mi calma, mi hogar y mi más hermoso deseo cumplido", "Si algún día me das la oportunidad, no habrá un solo día en que dude de amarte", "Quiero llenar tu vida de detalles pequeños que te hagan sentir infinitamente querida, amada y cuidada", "Te amo desde lo más profundo del alma y hasta la luna de ida y vuelta en pasitos de tortugita", "Mi mayor sueño eres tu", "Contigo quiero construirlo todo, porque soy tu ingeniero y quiero construir un mundo a tu lado", "Dame un beshito uno chiquirititititititititito shi?", "Eres el amor de mi vida, y mi vida entera quiere decírtelo", "Sigo aquí, con el corazón abierto, esperando que algún día quieras volver a mirarme", "Quiero ser tu persona favorita, hoy, mañana y cada 24 de diciembre", "Nadie me ha hecho sentir lo que tú, y no creo que nadie lo logre jamás", "Si el amor tiene un rostro, es el tuyo, y si tiene una voz, es la tuya", "Te llevo conmigo en cada pensamiento, en cada canción y en cada latido de mi corazón", "Tú no eres un capítulo que se cierra, eres el libro que quiero seguir escribiendo toda mi vida", "Tú y yo no tenemos caminos separados, porque tú eres mi camino", "Dame otro beshito un poquititititito chiquititititititititito shishi?", "Te amo, te amo cien mil veces, un millón de veces, te amo para siempre mi bonita"]};
 const flores=[];
 // 100 flores, cada una con su propia frase
 const texturas={};
@@ -650,27 +647,50 @@ let ultimoF=performance.now();
   renderer.render(scene,cam);
 })();
 // Los navegadores solo permiten sonido después de un toque
-const mus=document.getElementById('mus'), son=document.getElementById('son');
-const rotulo=()=>son.firstChild.textContent=mus.paused?'♪':'❚❚';
-mus.onplay=mus.onpause=rotulo;
-let actual=0, fallos=0;
-function siguiente(){actual=(actual+1)%canciones.length; mus.src=canciones[actual]; mus.play().catch(()=>{});}
+// Lista de canciones (si un archivo no existe, se salta a la siguiente)
+const canciones=[
+  {t:'Nuestra canción', a:['cancion.mp3.mp3','cancion.mp3']},
+  {t:'My Girl', a:['my-girl.mp3','My Girl.mp3','my-girl.mp3.mp3','My Girl.mp3.mp3']},
+  {t:'Patadas de ahogado', a:['patadas-de-ahogado.mp3','Patadas de ahogado.mp3','patadas-de-ahogado.mp3.mp3','Patadas de ahogado.mp3.mp3']},
+  {t:'AquelNapp', a:['aquelnapp.mp3','AquelNapp.mp3','aquelnapp.mp3.mp3','AquelNapp.mp3.mp3']}
+];
+const mus=document.getElementById('mus'), son=document.getElementById('son'), listaBt=document.getElementById('lista'), panel=document.getElementById('panel');
+let actual=0, intento=0;
+const rotulo=()=>{son.firstChild.textContent=mus.paused?'♪':'❚❚'; pintaPanel();};
+function pintaPanel(){
+  panel.innerHTML='<h4>Nuestras canciones</h4>';
+  canciones.forEach((c,i)=>{
+    const b=document.createElement('button');
+    b.className=(i===actual&&!mus.paused?'sona':'')+(c.ok===false?' falta':'');
+    b.textContent=(i===actual&&!mus.paused?'♥ ':'♪ ')+c.t+(c.ok===false?' (falta el archivo)':'');
+    b.onclick=()=>{ if(c.ok===false) return; cargar(i,0,true); };
+    panel.appendChild(b);
+  });
+  const n=document.createElement('small'); n.textContent='Se reproducen una tras otra.'; panel.appendChild(n);
+}
+function cargar(i,k,reproducir){
+  actual=i; intento=k;
+  mus.src=encodeURI(canciones[i].a[k]);
+  if(reproducir) mus.play().catch(()=>{});
+  pintaPanel();
+}
+function siguiente(){
+  for(let n=1;n<=canciones.length;n++){
+    const i=(actual+n)%canciones.length;
+    if(canciones[i].ok!==false){cargar(i,0,true); return;}
+  }
+}
+mus.onerror=()=>{ // prueba otro nombre de archivo y, si no existe, marca la canción y sigue
+  if(intento+1<canciones[actual].a.length){cargar(actual,intento+1,true); return;}
+  canciones[actual].ok=false; pintaPanel();
+  if(canciones.some(c=>c.ok!==false)) siguiente();
+};
 mus.onended=siguiente;
-mus.onplaying=()=>fallos=0;
-mus.onerror=()=>{if(++fallos<canciones.length) siguiente();};
-// Menú para elegir la canción
-const menu=document.getElementById('menu');
-const opciones=canciones.map((archivo,i)=>{
-  const b=document.createElement('button');
-  b.textContent='♪ '+(titulos[i]||archivo.replace(/(\.mp3)+$/i,''));
-  b.onclick=()=>{actual=i; fallos=0; mus.src=archivo; mus.play().catch(()=>{}); menu.classList.remove('on');};
-  menu.appendChild(b); return b;
-});
-const marcar=()=>opciones.forEach((b,i)=>b.classList.toggle('activa',i===actual));
-mus.addEventListener('loadstart',marcar); marcar();
-document.getElementById('lista').onclick=()=>menu.classList.toggle('on');
-son.onclick=()=>mus.paused?mus.play().catch(()=>son.lastChild.textContent='Sin canción'):mus.pause();
-addEventListener('pointerdown',e=>{if(e.target!==son) mus.play().catch(()=>{})},{once:true});
+mus.onplay=mus.onpause=rotulo;
+son.onclick=()=>mus.paused?mus.play().catch(()=>{}):mus.pause();
+listaBt.onclick=()=>{pintaPanel(); panel.classList.toggle('on');};
+pintaPanel();
+addEventListener('pointerdown',e=>{if(e.target!==son&&!e.target.closest('#lista,#panel')) mus.play().catch(()=>{})},{once:true});
 }
 setTimeout(iniciar,80);
 </script>
